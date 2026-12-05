@@ -2,8 +2,8 @@ name: Daily Pay Revision News Update
 
 on:
   schedule:
-    # Runs daily at 02:30 UTC (8:00 AM IST)
-    - cron: '0 */2 * * *'
+    # Runs every 2 hours at :17 UTC (e.g., 5:47 PM, 7:47 PM, 9:47 PM IST)
+    - cron: '17 */2 * * *'
   workflow_dispatch:
 
 permissions:
