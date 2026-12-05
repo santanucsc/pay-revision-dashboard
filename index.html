@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Public Sector Pay Intelligence Dashboard — Dec 2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      font-family: var(--font-sans);
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .tab-btn {
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+    }
+    .tab-btn:not(.active):hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .kpi-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.12);
+    }
+    .preset-btn.selected {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    input[type="range"] {
+      accent-color: #4f46e5;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Executive Header -->
+  <header class="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white border-b border-slate-800 sticky top-0 z-30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-indigo-500/20 border border-indigo-400/40 flex items-center justify-center shrink-0 shadow-inner">
+            <i data-lucide="landmark" class="w-5 h-5 text-indigo-300"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
+                Public Sector Pay Revision Intelligence
+              </h1>
+            </div>
+            <p class="text-xs text-slate-300/80 mt-0.5">
+              8th Central Pay Commission &bull; 4th PRC (CPSEs) &bull; West Bengal 7th Pay Commission
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <span id="snapshot-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            As of Dec 5, 2026
+          </span>
+
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-4 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="Dashboard sections">
+        <button type="button" data-tab="overview" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Overview
+        </button>
+        <button type="button" data-tab="cpc8" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="scale" class="w-4 h-4"></i>
+          8th CPC (Centre)
+        </button>
+        <button type="button" data-tab="prc4" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="factory" class="w-4 h-4"></i>
+          4th PRC (CPSEs)
+        </button>
+        <button type="button" data-tab="wb7pc" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          WB 7th Pay Comm.
+        </button>
+        <button type="button" data-tab="news" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="newspaper" class="w-4 h-4"></i>
+          Live News &amp; Circulars
+        </button>
+      </nav>
+    </div>
+
+    <!-- Live Key Indicators Ticker Strip -->
+    <div class="bg-slate-950/70 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[11px] text-slate-300">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 uppercase tracking-wider font-semibold">Central DA/DR:</span>
+          <span id="strip-cpc-da" class="font-bold text-emerald-400">63%</span>
+          <span class="text-slate-500">(w.e.f. Jul 2026)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 uppercase tracking-wider font-semibold">CPSE IDA (2017):</span>
+          <span id="strip-prc-ida" class="font-bold text-amber-300">59.1% &rarr; ~62.3%</span>
+          <span class="text-slate-500">(Jan '27 Est.)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 uppercase tracking-wider font-semibold">West Bengal DA:</span>
+          <span id="strip-wb-da" class="font-bold text-purple-300">38%</span>
+          <span class="text-slate-500">(w.e.f. Oct 2026)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-400 uppercase tracking-wider font-semibold">Oct '26 CPI-IW:</span>
+          <span class="font-bold text-sky-300">156.7</span>
+          <span class="text-slate-500">(Sep: 155.5)</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sync Status Toast Banner -->
+  <div id="sync-banner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div id="sync-banner-inner" class="rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 border">
+      <span id="sync-banner-text"></span>
+      <button type="button" id="close-sync-banner" class="opacity-70 hover:opacity-100 font-bold text-base">&times;</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ==================== TAB 1: COMMAND OVERVIEW ==================== -->
+    <section id="view-overview" class="space-y-6">
+      <!-- 3 Hero Track Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- 8th CPC -->
+        <div data-jump="cpc8" class="kpi-card cursor-pointer bg-white rounded-2xl border border-slate-200 border-t-4 border-t-indigo-600 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Central Government</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Active Consultations</span>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-2">8th Central Pay Commission</h2>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Chaired by <strong>Justice Ranjana Prakash Desai</strong> (constituted Nov 3, 2025). Covering &gt;1.17 Cr staff &amp; pensioners; state consultations active across major hubs.
+            </p>
+            <div class="mt-4">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>Statutory Progress</span>
+                <span class="text-indigo-700">40% (2 of 5 Stages)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-indigo-600 rounded-full" style="width: 40%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div>
+              <span class="text-slate-500">Report Target:</span>
+              <span class="font-bold text-slate-900 ml-1">~May 2027</span>
+            </div>
+            <span class="text-indigo-600 font-bold flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <!-- 4th PRC -->
+        <div data-jump="prc4" class="kpi-card cursor-pointer bg-white rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">CPSEs / PSUs</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Not Constituted</span>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-2">4th Pay Revision Committee</h2>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              No committee or chairperson notified ahead of the <strong>Jan 1, 2027</strong> cycle due date. March 9, 2026 Lok Sabha reply confirmed no active proposal yet.
+            </p>
+            <div class="mt-4">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>Statutory Progress</span>
+                <span class="text-amber-700">0% (0 of 5 Stages)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-amber-500 rounded-full" style="width: 4%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div>
+              <span class="text-slate-500">Next Trigger:</span>
+              <span class="font-bold text-slate-900 ml-1">Jan '27 IDA (~62.3%)</span>
+            </div>
+            <span class="text-amber-600 font-bold flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+
+        <!-- WB 7th PC -->
+        <div data-jump="wb7pc" class="kpi-card cursor-pointer bg-white rounded-2xl border border-slate-200 border-t-4 border-t-purple-600 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600">West Bengal Government</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">Report Drafting</span>
+            </div>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-2">WB 7th Pay Commission</h2>
+            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+              Chaired by <strong>Naveen Prakash, IAS (Retd.)</strong> (Res. 2657-F / 2760-F). Portal submissions closed Nov 30, 2026; scope expanded to education boards.
+            </p>
+            <div class="mt-4">
+              <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
+                <span>Statutory Progress</span>
+                <span class="text-purple-700">60% (3 of 5 Stages)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-purple-600 rounded-full" style="width: 60%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+            <div>
+              <span class="text-slate-500">Report Target:</span>
+              <span class="font-bold text-slate-900 ml-1">~Jan 2027</span>
+            </div>
+            <span class="text-purple-600 font-bold flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Visual Analytics Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Statutory Process Readiness</h3>
+              <p class="text-xs text-slate-500">Milestones completed toward final Cabinet approval &amp; payout</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">5-Stage Pipeline</span>
+          </div>
+          <div class="relative h-60">
+            <canvas id="overviewProgressChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Current Dearness Allowance Benchmark</h3>
+              <p class="text-xs text-slate-500">Active DA/IDA percentages as of December 2026</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Verified Rates</span>
+          </div>
+          <div class="relative h-60">
+            <canvas id="overviewDaBenchmarkChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Head-to-Head Cross-Track Intelligence Matrix -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Head-to-Head Pay Revision Comparison Matrix</h3>
+            <p class="text-xs text-slate-500">Key institutional parameters across Central Govt, CPSEs, and West Bengal Govt</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://8cpc.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 border border-indigo-200">
+              8cpc.gov.in <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a href="https://www.dpe.gov.in/whats-new" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-xs font-semibold text-amber-800 border border-amber-200">
+              dpe.gov.in <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+            <a href="https://7spc.wb.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-xs font-semibold text-purple-800 border border-purple-200">
+              7spc.wb.gov.in <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 text-xs uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold">Parameter</th>
+                <th class="py-3 px-3 font-bold text-indigo-700">8th CPC (Centre)</th>
+                <th class="py-3 px-3 font-bold text-amber-700">4th PRC (CPSEs)</th>
+                <th class="py-3 px-3 font-bold text-purple-700">WB 7th Pay Comm.</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-xs">
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-800">Constitution Date</td>
+                <td class="py-2.5 px-3">Nov 3, 2025 (ToR Oct 28, 2025)</td>
+                <td class="py-2.5 px-3 text-amber-700 font-semibold">Not Yet Constituted</td>
+                <td class="py-2.5 px-3">Jul 22, 2026 (Res. 2657-F(P1))</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-800">Chairperson</td>
+                <td class="py-2.5 px-3">Justice Ranjana Prakash Desai</td>
+                <td class="py-2.5 px-3 text-slate-500">Not Announced</td>
+                <td class="py-2.5 px-3">Shri Naveen Prakash, IAS (Retd.)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-800">Current DA / IDA</td>
+                <td class="py-2.5 px-3 font-bold text-emerald-700">63% CDA (eff. Jul 1, 2026)</td>
+                <td class="py-2.5 px-3 font-bold text-amber-700">59.1% IDA (2017) &rarr; ~62.3% Jan '27</td>
+                <td class="py-2.5 px-3 font-bold text-purple-700">38% DA (ROPA '19, eff. Oct 1, 2026)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-800">Active HRA Structure</td>
+                <td class="py-2.5 px-3">30% (X), 20% (Y), 10% (Z)</td>
+                <td class="py-2.5 px-3">30% (X), 20% (Y), 10% (Z) + 35% Perks</td>
+                <td class="py-2.5 px-3">12% of Basic (capped at ₹12,000)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-800">Previous Fitment</td>
+                <td class="py-2.5 px-3">2.57x (7th CPC, 2016)</td>
+                <td class="py-2.5 px-3">15% on BP+DA (~2.52x, 3rd PRC)</td>
+                <td class="py-2.5 px-3">2.57x on 2009 Basic (ROPA 2019)</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-800">Report / Rollout Target</td>
+                <td class="py-2.5 px-3">Report ~May 2027 &bull; Baseline Jan 1, 2026</td>
+                <td class="py-2.5 px-3">Cycle due Jan 1, 2027 (Lag likely)</td>
+                <td class="py-2.5 px-3">Report ~Jan 2027 &bull; Target FY 2027-28</td>
+              </tr>
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2.5 px-3 font-semibold text-slate-800">Latest Policy Trigger</td>
+                <td class="py-2.5 px-3">Dec 2, 2026 CPI-IW Overhaul Proposal</td>
+                <td class="py-2.5 px-3">Mar 9, 2026 Lok Sabha Written Reply</td>
+                <td class="py-2.5 px-3">Feb 5 SC Arrears Ruling &amp; Nov 7 Edu Scope</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Latest Verified News Preview -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="newspaper" class="w-4 h-4 text-indigo-600"></i>
+              Latest Verified News &amp; Official Circulars
+            </h3>
+            <p class="text-xs text-slate-500">Recent notifications, orders, and pay commission developments</p>
+          </div>
+          <button type="button" data-jump="news" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
+            View All News <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        <div id="overview-news-preview" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 8TH CPC (CENTRE) ==================== -->
+    <section id="view-cpc8" class="hidden space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Constituted On</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">Nov 3, 2025</div>
+          <div class="text-xs text-indigo-600 font-medium mt-1">ToR Approved Oct 28, 2025</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Report Deadline</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">~May 2027</div>
+          <div class="text-xs text-slate-500 mt-1">18-month mandate (Baseline Jan '26)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Current DA / DR</div>
+          <div id="cpc-da-kpi" class="text-xl font-extrabold text-emerald-600 mt-1">63%</div>
+          <div class="text-xs text-slate-500 mt-1">Eff. Jul 1, 2026 (₹10,016 Cr/yr)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Beneficiaries</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">&gt;1.17 Crore</div>
+          <div class="text-xs text-slate-500 mt-1">48.54L Staff &bull; 68.71L Pensioners</div>
+        </div>
+      </div>
+
+      <!-- Composition + Official Terms of Reference -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4 text-indigo-600"></i>
+            Commission Composition
+          </h3>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
+              <div class="text-[11px] font-bold text-indigo-700 uppercase">Chairperson</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Justice Ranjana Prakash Desai</div>
+              <div class="text-xs text-slate-600">Former Judge, Supreme Court of India</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Member (Part-Time)</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Prof. Pulak Ghosh</div>
+              <div class="text-xs text-slate-600">IIM Bangalore</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Member-Secretary</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Shri Pankaj Jain, IAS</div>
+              <div class="text-xs text-slate-600">3rd &amp; 7th Fl, Chanderlok Bldg, Janpath, New Delhi</div>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600 space-y-1">
+            <div><strong>2026 State Consultations:</strong> Jaipur (Aug 31–Sep 1), Chandigarh (Sep 16–18), Bengaluru (Oct 7–8), Mumbai (Oct 22–23).</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-600"></i>
+                5 Official Terms of Reference (PIB Release ID: 2183289)
+              </h3>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Oct 28, 2025</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-slate-900">1. Economic Conditions &amp; Fiscal Prudence</div>
+                <p class="text-slate-600 mt-0.5">Recommendations must align with macroeconomic stability and fiscal discipline.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-slate-900">2. Developmental &amp; Welfare Resources</div>
+                <p class="text-slate-600 mt-0.5">Ensure adequate Union funds remain available for capital &amp; welfare schemes.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-slate-900">3. Unfunded Non-Contributory Pensions</div>
+                <p class="text-slate-600 mt-0.5">Account for long-term unfunded liabilities of non-contributory pension obligations.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <div class="font-bold text-slate-900">4. Impact on State Finances</div>
+                <p class="text-slate-600 mt-0.5">Evaluate spillover burden on State budgets that typically adopt CPC revisions.</p>
+              </div>
+              <div class="sm:col-span-2 p-3 rounded-xl bg-indigo-50/50 border border-indigo-100">
+                <div class="font-bold text-indigo-900">5. Parity with CPSUs &amp; Private Sector</div>
+                <p class="text-slate-700 mt-0.5">Benchmark prevailing emoluments, benefits, and working conditions against Central Public Sector Undertakings and private-sector norms.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 p-3 rounded-xl bg-blue-50/70 border border-blue-100 text-xs text-slate-700">
+            <strong>Dec 2, 2026 Policy Signal:</strong> The Ministry of Labour &amp; Employment's Index Review Committee proposed the biggest CPI-IW overhaul since 2016 (adding online/OTT services &amp; COICOP 2018), which directly feeds into DA and 8th CPC fitment calculations.
+          </div>
+        </div>
+      </div>
+
+      <!-- Upgraded 8th CPC Full Gross Salary Estimator + DA Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Upgraded Estimator -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="calculator" class="w-4 h-4 text-indigo-600"></i>
+                8th CPC Pay Matrix &amp; Gross Pay Estimator
+              </h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Illustrative</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Pick an official 7th CPC Level preset or enter Basic Pay. Includes current 63% DA and city HRA (X: 30%, Y: 20%, Z: 10%).</p>
+
+            <!-- Level Presets -->
+            <div class="flex flex-wrap gap-1.5 mb-3">
+              <button type="button" data-cpc-preset="18000" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">L1 (₹18k)</button>
+              <button type="button" data-cpc-preset="35400" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">L6 (₹35.4k)</button>
+              <button type="button" data-cpc-preset="44900" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">L7 (₹44.9k)</button>
+              <button type="button" data-cpc-preset="56100" class="preset-btn selected px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300">L10 (₹56.1k)</button>
+              <button type="button" data-cpc-preset="78800" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">L12 (₹78.8k)</button>
+              <button type="button" data-cpc-preset="123100" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">L13 (₹1.23L)</button>
+              <button type="button" data-cpc-preset="250000" class="preset-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">L18 (₹2.50L)</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <label for="cpc-basic-input" class="block text-xs font-semibold text-slate-700 mb-1">7th CPC Basic Pay (₹)</label>
+                <input id="cpc-basic-input" type="number" min="18000" max="250000" step="100" value="56100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="cpc-city-select" class="block text-xs font-semibold text-slate-700 mb-1">HRA City Class</label>
+                <select id="cpc-city-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="0.30">Class X Metro (30% now &rarr; 24% reset)</option>
+                  <option value="0.20">Class Y City (20% now &rarr; 16% reset)</option>
+                  <option value="0.10">Class Z Town (10% now &rarr; 8% reset)</option>
+                  <option value="0">Govt Quarters (0% HRA)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
+                <label for="cpc-fitment-slider">Illustrative Fitment Factor</label>
+                <span id="cpc-fitment-label" class="text-indigo-600 font-extrabold text-sm">2.00x</span>
+              </div>
+              <input id="cpc-fitment-slider" type="range" min="1.80" max="3.00" step="0.05" value="2.00" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                <span>1.80x (Conservative)</span>
+                <span>2.28x (Mid)</span>
+                <span>2.57x (7th CPC)</span>
+                <span>3.00x (High)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] text-slate-500">Current Gross (B+DA+HRA)</div>
+              <div id="cpc-out-current" class="text-base font-extrabold text-slate-900 mt-1">₹1,08,273</div>
+            </div>
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[11px] text-indigo-700">Proj. 8th Gross (0% DA)</div>
+              <div id="cpc-out-revised" class="text-base font-extrabold text-indigo-900 mt-1">₹1,39,128</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] text-emerald-700">Monthly / Annual Gain</div>
+              <div id="cpc-out-gain" class="text-base font-extrabold text-emerald-700 mt-1">+₹30,855</div>
+              <div id="cpc-out-annual" class="text-[10px] font-semibold text-emerald-600 mt-0.5">+₹3,70,260/yr</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DA Progression Chart + Union Demands -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">7th CPC DA Trajectory (2025–2026)</h3>
+                <p class="text-xs text-slate-500">Cabinet approved 63% DA on Oct 28, 2026 (retroactive Jul 1, 2026)</p>
+              </div>
+            </div>
+            <div class="relative h-48">
+              <canvas id="cpcDaChart"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-sm font-bold text-slate-900 mb-2 flex items-center justify-between">
+              <span>Key Employee Union Demands (Nov 2026)</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Unapproved Demands</span>
+            </h3>
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-600">
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-slate-800">Annual Increment:</strong> 6% (up from 3%)</div>
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-slate-800">DA Merger:</strong> Merge 50% DA into Basic</div>
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-slate-800">Pension:</strong> Restore OPS over NPS/UPS</div>
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-100"><strong class="text-slate-800">Career &amp; Ratio:</strong> 5 MACPs &bull; 1:10 ratio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 4TH PRC (CPSEs) ==================== -->
+    <section id="view-prc4" class="hidden space-y-6">
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 mt-0.5 shrink-0"></i>
+        <div class="text-sm text-amber-950">
+          <div class="font-bold">4th Pay Revision Committee (4th PRC) Still Unconstituted Ahead of Jan 1, 2027</div>
+          <p class="text-xs text-amber-900/90 mt-1 leading-relaxed">
+            The current 10-year 3rd PRC cycle ends <strong>Dec 31, 2026</strong>, yet no chairperson or panel has been notified as of Dec 5, 2026. In a <strong>March 9, 2026</strong> Lok Sabha written reply, MoS Finance Pankaj Chaudhary stated there is no proposal under consideration for a separate centralized pay committee for ~8 lakh non-executives and below-board officers. January 2027 payslips will therefore carry only the quarterly IDA revision.
+          </p>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Next Cycle Reference</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">Jan 1, 2027</div>
+          <div class="text-xs text-amber-600 font-medium mt-1">No automatic scale jump</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Current IDA (2017 Scale)</div>
+          <div id="prc-ida-kpi" class="text-xl font-extrabold text-slate-900 mt-1">59.1%</div>
+          <div class="text-xs text-slate-500 mt-1">DPE OM Oct 27, 2026</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Proj. Jan 2027 IDA</div>
+          <div id="prc-ida-proj-kpi" class="text-xl font-extrabold text-emerald-600 mt-1">62.3%</div>
+          <div class="text-xs text-emerald-700 font-medium mt-1">+3.2 pts (if Nov CPI steady)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Official CPI-IW (Oct '26)</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">156.7</div>
+          <div class="text-xs text-slate-500 mt-1">Sep '26: 155.5 &bull; Nov pending</div>
+        </div>
+      </div>
+
+      <!-- DPE Affordability & Fitment Rulebook -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <i data-lucide="shield-check" class="w-4 h-4 text-amber-600"></i>
+          DPE Affordability &amp; Fitment Framework
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-100">
+            <div class="font-bold text-amber-900">20% Average PBT Affordability Rule</div>
+            <p class="text-slate-700 mt-1 leading-relaxed">Additional pay revision cost cannot exceed 20% of average Profit Before Tax (PBT) of the preceding 3 financial years for full 15% fitment.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="font-bold text-slate-900">Tiered Part-Fitment Bands</div>
+            <p class="text-slate-600 mt-1 leading-relaxed">CPSEs where financial impact is 20%–30% of 3-year average PBT grant 10% fitment; higher impact triggers 5% fitment or deferral.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div class="font-bold text-slate-900">Core DPE Ceilings (3rd PRC)</div>
+            <ul class="text-slate-600 mt-1 space-y-1 list-disc list-inside">
+              <li>Cafeteria Perks: <strong>35%</strong> of Basic Pay</li>
+              <li>Superannuation: <strong>30%</strong> of (Basic + DA)</li>
+              <li>Gratuity Cap: <strong>₹25 Lakh</strong> <span class="text-slate-500">(eff. Oct 1, 2025; IDA &gt;50%)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perks & Allowances Components Breakdown (DPE 3rd PRC Architecture) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="gift" class="w-4 h-4 text-amber-600"></i>
+              PSU / CPSE Perks, Allowances &amp; Retirals Architecture (DPE Norms)
+            </h3>
+            <p class="text-xs text-slate-500">Breakdown of Cafeteria Perks (35% cap), Outside-Ceiling Allowances, and Retiral/Variable Pay</p>
+          </div>
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 self-start">Cafeteria Cap: 35% of Basic</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <!-- Bucket 1: Within 35% Cafeteria -->
+          <div class="p-4 rounded-xl bg-amber-50/50 border border-amber-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-amber-900 text-sm">1. Cafeteria Perks (Up to 35% BP)</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">Inside Cap</span>
+            </div>
+            <p class="text-slate-600">Executives select a customizable basket up to 35% of Basic Pay:</p>
+            <ul class="space-y-1.5 text-slate-700">
+              <li class="flex justify-between gap-2"><span>&bull; LTC / Holiday Home</span><span class="font-semibold text-slate-900">Flexible %</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Conveyance / Transport Assist.</span><span class="font-semibold text-slate-900">4%–10%</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Meal Vouchers / Canteen</span><span class="font-semibold text-slate-900">Tax-exempt*</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Prof. Updation / Telecom / Uniform</span><span class="font-semibold text-slate-900">Flexible %</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Co. House Perquisite Tax Share</span><span class="font-semibold text-slate-900">50% loaded</span></li>
+            </ul>
+            <div class="pt-1.5 border-t border-amber-200/70 text-[11px] text-amber-900">
+              <em>Note:</em> Divyang executives opting for 4% Transport Assistance receive an additional 4% outside the 35% cap.
+            </div>
+          </div>
+
+          <!-- Bucket 2: Outside 35% Ceiling -->
+          <div class="p-4 rounded-xl bg-sky-50/50 border border-sky-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sky-900 text-sm">2. Outside-Ceiling Allowances</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800">Over &amp; Above</span>
+            </div>
+            <p class="text-slate-600">Paid in addition to the 35% Cafeteria ceiling where applicable:</p>
+            <ul class="space-y-1.5 text-slate-700">
+              <li class="flex justify-between gap-2"><span>&bull; HRA (X / Y / Z City, IDA &gt;50%)</span><span class="font-semibold text-slate-900">30% / 20% / 10%</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; NE States, Sikkim &amp; Ladakh</span><span class="font-semibold text-slate-900">10% of BP</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Islands (A&amp;N / Lakshadweep)</span><span class="font-semibold text-slate-900">10%–20% BP</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Hardship Duty (Mines/Offshore)</span><span class="font-semibold text-slate-900">Up to 12% BP</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Project Allowance / Medical NPA</span><span class="font-semibold text-slate-900">10% / 20% BP</span></li>
+            </ul>
+            <div class="pt-1.5 border-t border-sky-200/70 text-[11px] text-sky-900">
+              Company hospital, school &amp; township recurring costs stay outside the 35% cap.
+            </div>
+          </div>
+
+          <!-- Bucket 3: Retirals & Variable Pay -->
+          <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-emerald-900 text-sm">3. Retirals &amp; Variable PRP</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">CTC Boosters</span>
+            </div>
+            <p class="text-slate-600">Long-term retirement corpus &amp; annual profit-linked pay:</p>
+            <ul class="space-y-1.5 text-slate-700">
+              <li class="flex justify-between gap-2"><span>&bull; Superannuation Ceiling</span><span class="font-semibold text-slate-900">30% of (BP+IDA)</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Employer EPF Contribution</span><span class="font-semibold text-slate-900">12% of (BP+IDA)</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Gratuity Ceiling (IDA &gt;50%)</span><span class="font-semibold text-slate-900">₹25 Lakh (eff. Oct '25)</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; PRMS (Post-Ret. Medical)</span><span class="font-semibold text-slate-900">Within 30% Superann.</span></li>
+              <li class="flex justify-between gap-2"><span>&bull; Annual PRP Grade Ceiling</span><span class="font-semibold text-slate-900">40% (E1)–100%+</span></li>
+            </ul>
+            <div class="pt-1.5 border-t border-emerald-200/70 text-[11px] text-emerald-900">
+              Balance of 30% superannuation funds Corporate NPS / SABF pension corpus.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calculator + Historical Lag Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 mb-1 flex items-center gap-2">
+              <i data-lucide="calculator" class="w-4 h-4 text-amber-600"></i>
+              PSU Monthly Gross, Perks &amp; 4th PRC Simulator
+            </h3>
+            <p class="text-xs text-slate-500 mb-3">Includes Basic, IDA (59.1% &rarr; 62.3%), Cafeteria Perks, HRA, Special Allowances, and 30% Superannuation.</p>
+
+            <div class="space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="ida-scale-2017" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-900 bg-slate-900 text-white">
+                  2017 Scale (59.1% &rarr; 62.3%)
+                </button>
+                <button type="button" id="ida-scale-2007" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+                  2007 / BSNL (249.2% &rarr; 256.3%)
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="ida-basic-input" class="block text-xs font-semibold text-slate-700 mb-1">Current Basic Pay (₹)</label>
+                  <input id="ida-basic-input" type="number" min="10000" max="370000" step="500" value="60000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+                </div>
+                <div>
+                  <label for="prc-perks-select" class="block text-xs font-semibold text-slate-700 mb-1">Cafeteria Perks (% of Basic)</label>
+                  <select id="prc-perks-select" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="0.35">35% (Full DPE Ceiling)</option>
+                    <option value="0.25">25% (Moderate CPSE)</option>
+                    <option value="0.15">15% (Low Affordability)</option>
+                    <option value="0">0% (No Perks)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label for="prc-hra-select" class="block text-xs font-semibold text-slate-700 mb-1">HRA City Class</label>
+                  <select id="prc-hra-select" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="0.30">X Metro (30%)</option>
+                    <option value="0.20">Y City (20%)</option>
+                    <option value="0.10">Z Town (10%)</option>
+                    <option value="0">Quarters (0%)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="prc-special-select" class="block text-xs font-semibold text-slate-700 mb-1">Outside-Cap Allow.</label>
+                  <select id="prc-special-select" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="0">None (0%)</option>
+                    <option value="0.10">NE / Project (10%)</option>
+                    <option value="0.12">Hardship Duty (12%)</option>
+                    <option value="0.20">Medical NPA (20%)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="prc-fitment-tier" class="block text-xs font-semibold text-slate-700 mb-1">4th PRC Fitment</label>
+                  <select id="prc-fitment-tier" class="w-full rounded-xl border border-slate-300 px-2.5 py-2 text-xs font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <option value="0.15">15% (Full)</option>
+                    <option value="0.10">10% (Mid)</option>
+                    <option value="0.05">5% (Tight)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[10px] text-slate-500">Current Q4 IDA</div>
+              <div id="ida-out-curr" class="text-sm font-extrabold text-slate-900 mt-0.5">₹35,460</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-[10px] text-amber-800">Monthly Perks + HRA</div>
+              <div id="prc-out-perks-hra" class="text-sm font-extrabold text-amber-900 mt-0.5">₹39,000</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[10px] text-emerald-700">Jan '27 IDA Hike</div>
+              <div id="ida-out-diff" class="text-sm font-extrabold text-emerald-700 mt-0.5">+₹1,920/mo</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+              <div class="text-[10px] text-sky-800">Current Monthly Gross</div>
+              <div id="prc-out-curr-gross" class="text-sm font-extrabold text-sky-900 mt-0.5">₹1,34,460</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-purple-50 border border-purple-200">
+              <div class="text-[10px] text-purple-800">Superannuation (30%)</div>
+              <div id="prc-out-super" class="text-sm font-extrabold text-purple-900 mt-0.5">₹28,638/mo</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[10px] text-indigo-700">Est. 4th PRC Basic</div>
+              <div id="prc-out-basic" class="text-sm font-extrabold text-indigo-900 mt-0.5">₹1,11,850</div>
+              <div id="ida-out-proj" class="text-[10px] text-indigo-600 mt-0.5">Jan '27 IDA: ₹37,380</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-1">Historical CPSE PRC Rollout Lags</h3>
+          <p class="text-xs text-slate-500 mb-3">Months elapsed after Jan 1 reference date until final DPE rollout orders</p>
+          <div class="relative h-52">
+            <canvas id="prcLagChart"></canvas>
+          </div>
+          <div class="mt-3 space-y-1.5 text-xs text-slate-600">
+            <div class="flex justify-between py-1 border-b border-slate-100">
+              <span class="font-semibold text-slate-800">2nd PRC (Jan 2007)</span>
+              <span>DPE Orders: Nov 2008 (+23 months lag)</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="font-semibold text-slate-800">3rd PRC (Jan 2017)</span>
+              <span>Panel Jun 9, 2016 (Justice Satish Chandra); DPE OMs Aug 3–4, 2017 (+7 mos)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: WEST BENGAL 7TH PAY COMMISSION ==================== -->
+    <section id="view-wb7pc" class="hidden space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Constituted On</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">Jul 22, 2026</div>
+          <div class="text-xs text-purple-600 font-medium mt-1">Res. No. 2657-F(P1)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Report Target</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">~Jan 2027</div>
+          <div class="text-xs text-slate-500 mt-1">6-month window (FY 27-28 rollout)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Current WB DA / DR</div>
+          <div id="wb-da-kpi" class="text-xl font-extrabold text-emerald-600 mt-1">38%</div>
+          <div class="text-xs text-slate-500 mt-1">Eff. Oct 1, 2026 (+20 pts hike)</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs text-slate-500 font-semibold">Gap vs. Central DA</div>
+          <div class="text-xl font-extrabold text-purple-700 mt-1">25 pts</div>
+          <div class="text-xs text-slate-500 mt-1">Centre 63% vs WB 38% (ROPA '19)</div>
+        </div>
+      </div>
+
+      <!-- Panel + DA Trajectory Chart -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <i data-lucide="users" class="w-4 h-4 text-purple-600"></i>
+            WB 7th Pay Commission Panel
+          </h3>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-purple-50/70 border border-purple-100">
+              <div class="text-[11px] font-bold text-purple-700 uppercase">Chairperson (Mod. 2760-F)</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Shri Naveen Prakash, IAS (Retd.)</div>
+              <div class="text-xs text-slate-600">Former ACS, GoWB (appt. Jul 29, 2026 replacing Atanu Chakraborty)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Members</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Dr. Partha Mukhopadhyay</div>
+              <div class="text-xs text-slate-600">Senior Fellow, Centre for Policy Research</div>
+              <div class="text-sm font-bold text-slate-900 mt-2">Dr. Partha Pratim Pal</div>
+              <div class="text-xs text-slate-600">Professor of Economics, IIM Calcutta</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-[11px] font-bold text-slate-500 uppercase">Member-Secretary</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">Shri Devi Prasad Karanam, IAS</div>
+              <div class="text-xs text-slate-600">Secretary, Finance Dept, GoWB (Nabanna)</div>
+            </div>
+          </div>
+          <div class="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-600">
+            <strong>ROPA 2019 Benchmarks:</strong> 2.57x fitment factor &bull; 12% HRA (max ₹12,000) &bull; ₹500 Medical Allowance &bull; ROPA 2009 DA raised 171% &rarr; 223%.
+          </div>
+        </div>
+
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">West Bengal DA Historical Trajectory (ROPA 2019)</h3>
+                <p class="text-xs text-slate-500">Progression from 6% to 38% (Memo 2834-F dated Aug 4, 2026)</p>
+              </div>
+              <span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-full border border-purple-200 self-start">Portal: 7spc.wb.gov.in</span>
+            </div>
+            <div class="relative h-60">
+              <canvas id="wbDaCompareChart"></canvas>
+            </div>
+          </div>
+          <div class="mt-3 p-3 rounded-xl bg-purple-50/70 border border-purple-100 text-xs text-slate-700">
+            <strong>Supreme Court DA Arrears Mandate (Feb 5, 2026):</strong> Directed GoWB to pay 2008–2019 DA arrears (~₹41,000 Cr; Justice Indu Malhotra monitoring committee). Finance Dept Notification <strong>997-F(P2)</strong> (Mar 13, 2026) notified Phase 1 (Jan 2016–Dec 2019 AICPI arrears) in two installments (Mar &amp; Sep 2026).
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline + WB 7th PC Full Gross Estimator -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <i data-lucide="list-checks" class="w-4 h-4 text-purple-600"></i>
+            2026 Statutory Milestones (West Bengal)
+          </h3>
+          <ol class="relative border-l border-slate-200 ml-2 space-y-3.5 text-xs">
+            <li class="pl-5 relative">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-600 absolute -left-[5.5px] top-1"></span>
+              <div class="font-bold text-slate-900">Feb 5 &amp; Mar 13, 2026 — SC Verdict &amp; Phase 1 Order</div>
+              <p class="text-slate-600 mt-0.5">Supreme Court ordered release of 2008–2019 DA arrears; GoWB issued 997-F(P2) for 2016–2019 arrears in Mar &amp; Sep 2026 installments.</p>
+            </li>
+            <li class="pl-5 relative">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-600 absolute -left-[5.5px] top-1"></span>
+              <div class="font-bold text-slate-900">May 18, 2026 — Cabinet In-Principle Approval</div>
+              <p class="text-slate-600 mt-0.5">West Bengal Cabinet at Nabanna approved constitution of the 7th State Pay Commission.</p>
+            </li>
+            <li class="pl-5 relative">
+              <span class="w-2.5 h-2.5 rounded-full bg-purple-600 absolute -left-[5.5px] top-1"></span>
+              <div class="font-bold text-slate-900">Jul 22 &amp; Jul 29, 2026 — Formal Constitution &amp; New Chair</div>
+              <p class="text-slate-600 mt-0.5">Constituted via 2657-F(P1) with 6-month term; Naveen Prakash, IAS (Retd.) appointed Chairperson via 2760-F(P1).</p>
+            </li>
+            <li class="pl-5 relative">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 absolute -left-[5.5px] top-1"></span>
+              <div class="font-bold text-slate-900">Oct 1 &amp; Nov 7, 2026 — 38% DA &amp; Education Staff Expansion</div>
+              <p class="text-slate-600 mt-0.5">DA/DR jumped from 18% to 38% (Memo 2834-F). On Nov 7, scope expanded to state-aided university non-teaching staff, WBBSE, WBCHSE &amp; Madrasah Board staff.</p>
+            </li>
+            <li class="pl-5 relative">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300 absolute -left-[5.5px] top-1"></span>
+              <div class="font-bold text-slate-900">Nov 30, 2026 &rarr; ~Jan 2027 — Report Submission</div>
+              <p class="text-slate-600 mt-0.5">Online submissions closed Nov 30 on 7spc.wb.gov.in; recommendations expected Jan 2027 for FY 2027-28 rollout.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="calculator" class="w-4 h-4 text-purple-600"></i>
+                WB 7th Pay Commission Gross Salary Estimator
+              </h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">Illustrative</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Includes current ROPA 2019 Basic + 38% DA + 12% HRA (capped ₹12,000) + ₹500 Medical Allowance.</p>
+
+            <div class="space-y-4">
+              <div>
+                <label for="wb-basic-input" class="block text-xs font-semibold text-slate-700 mb-1">Current ROPA 2019 Basic Pay (₹)</label>
+                <input id="wb-basic-input" type="number" min="17000" max="201000" step="100" value="35800" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-700 mb-1">
+                  <label for="wb-fitment-slider">Illustrative Fitment Factor</label>
+                  <span id="wb-fitment-label" class="text-purple-600 font-extrabold text-sm">1.65x</span>
+                </div>
+                <input id="wb-fitment-slider" type="range" min="1.40" max="2.50" step="0.05" value="1.65" class="w-full" />
+                <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                  <span>1.40x (Conservative)</span>
+                  <span>1.65x (~15-20% gain)</span>
+                  <span>2.50x (High Demand)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 grid grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] text-slate-500">Current Gross (ROPA '19)</div>
+              <div id="wb-out-current" class="text-base font-extrabold text-slate-900 mt-1">₹54,200</div>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+              <div class="text-[11px] text-purple-700">Proj. 7th Gross (0% DA)</div>
+              <div id="wb-out-revised" class="text-base font-extrabold text-purple-900 mt-1">₹66,658</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] text-emerald-700">Monthly / Annual Gain</div>
+              <div id="wb-out-gain" class="text-base font-extrabold text-emerald-700 mt-1">+₹12,458</div>
+              <div id="wb-out-annual" class="text-[10px] font-semibold text-emerald-600 mt-0.5">+₹1,49,496/yr</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: LIVE NEWS & CIRCULARS ==================== -->
+    <section id="view-news" class="hidden space-y-6">
+      <!-- Live Milestone Countdown Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-gradient-to-br from-amber-50 to-white rounded-2xl border border-amber-200 p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-amber-700">CPSEs &bull; Quarterly Reset</div>
+            <div class="text-sm font-extrabold text-slate-900 mt-0.5">Jan 1, 2027 IDA Revision</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Projected 59.1% &rarr; ~62.3% (2017 scale)</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="cd-prc-ida" class="text-2xl font-extrabold text-amber-700">--</div>
+            <div class="text-[10px] font-semibold uppercase text-amber-600">Days Left</div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-purple-50 to-white rounded-2xl border border-purple-200 p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-purple-700">West Bengal &bull; 6-Month Window</div>
+            <div class="text-sm font-extrabold text-slate-900 mt-0.5">WB 7th PC Report Target</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Target ~Jan 22, 2027 (Res. 2657-F)</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="cd-wb-report" class="text-2xl font-extrabold text-purple-700">--</div>
+            <div class="text-[10px] font-semibold uppercase text-purple-600">Days Left</div>
+          </div>
+        </div>
+        <div class="bg-gradient-to-br from-indigo-50 to-white rounded-2xl border border-indigo-200 p-4 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Centre &bull; 18-Month Window</div>
+            <div class="text-sm font-extrabold text-slate-900 mt-0.5">8th CPC Report Deadline</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Target ~May 3, 2027 (Nov 3, 2025 const.)</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div id="cd-cpc-report" class="text-2xl font-extrabold text-indigo-700">--</div>
+            <div class="text-[10px] font-semibold uppercase text-indigo-600">Days Left</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinned Key Official Circulars Vault -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <i data-lucide="pin" class="w-4 h-4 text-emerald-600"></i>
+            Pinned Standing Official Circulars &amp; Resolutions
+          </h3>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Verified Reference</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2183289" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-indigo-50/60 hover:bg-indigo-50 border border-indigo-100 transition-colors block">
+            <div class="text-[10px] font-bold text-indigo-700 uppercase">PIB PRID 2183289 &bull; Oct 28, 2025</div>
+            <div class="font-bold text-slate-900 mt-1">8th CPC Terms of Reference</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Cabinet ToR &amp; 18-month mandate</div>
+          </a>
+          <a href="https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/dearness-allowance-hike-63-percent-arrears-calculation" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-emerald-50/60 hover:bg-emerald-50 border border-emerald-100 transition-colors block">
+            <div class="text-[10px] font-bold text-emerald-700 uppercase">Cabinet Order &bull; Oct 28, 2026</div>
+            <div class="font-bold text-slate-900 mt-1">Central Govt 63% DA/DR</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Effective Jul 1, 2026 (+3% hike)</div>
+          </a>
+          <a href="https://dtf.in/cpses-orders-part-ii-excluding-service-rules/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-amber-50/60 hover:bg-amber-50 border border-amber-100 transition-colors block">
+            <div class="text-[10px] font-bold text-amber-800 uppercase">DPE OM &bull; Oct 27, 2026</div>
+            <div class="font-bold text-slate-900 mt-1">CPSE Q4 2026 IDA Order</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">59.1% (2017) &amp; 249.2% (2007)</div>
+          </a>
+          <a href="https://wbxpress.com/7th-pay-commission-west-bengal/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-purple-50/60 hover:bg-purple-50 border border-purple-100 transition-colors block">
+            <div class="text-[10px] font-bold text-purple-700 uppercase">WB Res. 2657-F &amp; 2760-F / 2834-F</div>
+            <div class="font-bold text-slate-900 mt-1">WB 7th PC &amp; 38% DA Orders</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">Panel constitution &amp; Oct '26 DA</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Filterable Feed Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="newspaper" class="w-5 h-5 text-indigo-600"></i>
+              Live News &amp; Official Circulars Feed
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Verified circulars, government orders, and policy updates across Central, CPSE, and West Bengal pay revisions.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="news-search-input" type="text" placeholder="Search headlines or memo no..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button type="button" id="news-sort-btn" class="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700">
+              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+              <span id="news-sort-label">Newest First</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- One-Click Filter Pill Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-news-pill="ALL" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">All Updates</button>
+            <button type="button" data-news-pill="8th CPC" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">8th CPC</button>
+            <button type="button" data-news-pill="4th PRC" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">4th PRC</button>
+            <button type="button" data-news-pill="WB 7th PC" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">WB 7th PC</button>
+            <button type="button" data-news-pill="OFFICIAL" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">Official Orders Only</button>
+          </div>
+          <select id="news-year-filter" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="ALL">All Years (2025–2026)</option>
+            <option value="2026">2026 Only</option>
+            <option value="2025">2025 Only</option>
+          </select>
+        </div>
+
+        <div id="news-feed-list" class="space-y-3"></div>
+        <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div id="news-count-label" class="text-xs text-slate-500">Showing 10 of 31 verified updates</div>
+          <button type="button" id="news-load-more" class="hidden px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold self-start sm:self-auto">Load More Updates</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>Sources: 8cpc.gov.in, PIB, Department of Public Enterprises (DPE), and West Bengal Finance Department.</span>
+      <span id="footer-snapshot">Last Updated: Dec 5, 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const DEFAULT_DATA = {
+        snapshotDate: 'Dec 5, 2026',
+        cpc8: {
+          currentDaPct: 63,
+          daLabels: ['Jan 2025', 'Jul 2025', 'Jan 2026', 'Jul 2026 (Current)'],
+          daValues: [55, 58, 60, 63],
+          progressPct: 40
+        },
+        prc4: {
+          ida2017Curr: 59.1,
+          ida2017Proj: 62.3,
+          ida2007Curr: 249.2,
+          ida2007Proj: 256.3,
+          progressPct: 0
+        },
+        wb7pc: {
+          currentDaPct: 38,
+          daLabels: ['Pre-Mar 24', 'Mar 2024', 'Apr 2024', 'Apr 2025', 'Oct 2026 (Current)'],
+          daValues: [6, 10, 14, 18, 38],
+          progressPct: 60
+        },
+        news: [
+          { id: 'n01', date: '2026-12-02', track: '8th CPC', type: 'News', headline: 'Govt panel proposes biggest CPI-IW overhaul since 2016', summary: 'MoLE Index Review Committee proposed COICOP 2018 classification and adding online/OTT services to CPI-IW, impacting future DA and 8th CPC fitment.', source: 'Upstox News', url: 'https://upstox.com/news/personal-finance/latest-updates/8th-pay-commission-govt-panel-proposes-biggest-cpi-iw-overhaul-since-2016-what-it-means-for-da-and-salaries/article-204336/' },
+          { id: 'n02', date: '2026-12-01', track: '4th PRC', type: 'News', headline: 'Oct CPI-IW rises to 156.7; Jan 2027 CPSE IDA projected at 62.3%', summary: 'With Sep (155.5) and Oct (156.7) CPI-IW official, 2017 scale IDA is projected to jump +3.2 pts from 59.1% to 62.3% on Jan 1, 2027 (2007 scale: 249.2% to 256.3%).', source: '8thPC Blog', url: 'https://8thpc.in/blog/expected-psu-ida-january-2027-calculator/' },
+          { id: 'n03', date: '2026-11-30', track: 'WB 7th PC', type: 'Official Order', headline: 'WB 7th Pay Commission closes online representation window', summary: 'Stakeholder and employee memorandum submissions on the official West Bengal 7th State Pay Commission portal (7spc.wb.gov.in) closed on Nov 30, 2026.', source: '7spc.wb.gov.in', url: 'https://7spc.wb.gov.in/' },
+          { id: 'n04', date: '2026-11-23', track: '8th CPC', type: 'News', headline: 'Employee federations (BPMS) submit second-round demands to 8th CPC', summary: 'BPMS met 8th CPC Chair demanding 6% annual increment, 50% DA merger, OPS restoration, 5 MACP upgrades, and 1:10 pay ratio; recommendations remain awaited.', source: 'Utkarsh', url: 'https://utkarsh.com/hi/current-affairs/national/national-banking-and-finance/8th-central-pay-commission-bpms-demands-6-annual-increment-50-da-merger-ops-restoration-and-5-macp-upgrades' },
+          { id: 'n05', date: '2026-11-17', track: '8th CPC', type: 'Official Order', headline: 'DPPW issues O.M. revising 5th CPC Dearness Relief effective July 1, 2026', summary: 'Department of Pension & Pensioners Welfare notified revised Dearness Relief rates for employees continuing on pre-revised 5th CPC pay scales.', source: 'DPPW / DTF', url: 'https://dtf.in/page/4/?cat=%5C%22.%24subcatid.%5C' },
+          { id: 'n06', date: '2026-11-07', track: 'WB 7th PC', type: 'Official Order', headline: 'West Bengal expands 7th Pay Commission review to education staff', summary: 'State notification expanded 7th PC scope to non-teaching staff of state-aided universities, WBBSE, WBCHSE, and WB Board of Madrasah Education.', source: 'ET Government', url: 'https://government.economictimes.indiatimes.com/news/governance/west-bengal-govt-expands-7th-pay-commission-review-to-education-staff/135612671' },
+          { id: 'n07', date: '2026-11-04', track: '8th CPC', type: 'Official Order', headline: 'DPPW issues O.M. revising Central Pensioners Dearness Relief to 63%', summary: 'Formal Dearness Relief order issued for 68.71 lakh Central Government pensioners and family pensioners effective July 1, 2026.', source: 'DPPW / DTF', url: 'https://dtf.in/?cat=%22.subcatid' },
+          { id: 'n08', date: '2026-11-04', track: '8th CPC', type: 'News', headline: '8th CPC completes one year of mandate; enters evidence synthesis phase', summary: 'Marking one full year since its Nov 3, 2025 constitution, the Commission entered final evidence synthesis ahead of its May 2027 18-month deadline.', source: '8thPaySalaryCalc', url: 'https://www.8thpaysalarycalc.in/8th-pay-commission-official-notifications/' },
+          { id: 'n09', date: '2026-10-29', track: '8th CPC', type: 'Official Order', headline: 'Ministry of Finance issues O.M. notifying 63% DA effective July 1, 2026', summary: 'Department of Expenditure issued formal Office Memoranda implementing the 3% DA hike for 7th CPC, 6th CPC, and 5th CPC Central Government staff.', source: 'MoF / DTF', url: 'https://dtf.in/?cat=%22.subcatid' },
+          { id: 'n10', date: '2026-10-28', track: '8th CPC', type: 'Official Order', headline: 'Union Cabinet approves 3% DA & DR hike to 63% effective July 1, 2026', summary: 'Approved for 48.54 lakh serving employees and 68.71 lakh pensioners at an estimated annual fiscal cost of ₹10,016.10 crore.', source: 'Ujjivan SFB', url: 'https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/dearness-allowance-hike-63-percent-arrears-calculation' },
+          { id: 'n11', date: '2026-10-27', track: '4th PRC', type: 'Official Order', headline: 'DPE notifies Q4 2026 CPSE IDA rates effective October 1, 2026', summary: 'DPE issued Office Memorandum revising quarterly Industrial Dearness Allowance rates for CPSE executives and supervisors (59.1% on 2017 pay scales).', source: 'DPE / DTF', url: 'https://dtf.in/cpses-orders-part-ii-excluding-service-rules/' },
+          { id: 'n12', date: '2026-10-22', track: '8th CPC', type: 'Official Order', headline: '8th CPC conducts Mumbai regional stakeholder hearings (Oct 22–23)', summary: 'Commission held two-day stakeholder interactions in Mumbai, concluding its Phase-1 regional consultations across major Indian hubs.', source: '8cpc.gov.in', url: 'https://8cpc.gov.in/' },
+          { id: 'n13', date: '2026-10-07', track: '8th CPC', type: 'Official Order', headline: '8th CPC holds Bengaluru stakeholder consultations (Oct 7–8)', summary: 'Commission met central employee associations, technical bodies, and pensioners in Bengaluru as part of nationwide hearings.', source: '8cpc.gov.in', url: 'https://8cpc.gov.in/' },
+          { id: 'n14', date: '2026-09-16', track: '8th CPC', type: 'Official Order', headline: '8th CPC conducts Chandigarh regional hearings (Sep 16–18)', summary: 'Three-day stakeholder interaction programme conducted in Chandigarh covering northern zone central departments and unions.', source: '8cpc.gov.in', url: 'https://8cpc.gov.in/' },
+          { id: 'n15', date: '2026-08-31', track: '8th CPC', type: 'Official Order', headline: '8th CPC conducts Jaipur, Rajasthan stakeholder visits (Aug 31–Sep 1)', summary: 'Commission visited Jaipur for structured consultations with state authorities and central government employee federations.', source: '8cpc.gov.in', url: 'https://8cpc.gov.in/' },
+          { id: 'n16', date: '2026-08-04', track: 'WB 7th PC', type: 'Official Order', headline: 'West Bengal Finance Dept notifies 38% DA/DR effective Oct 1, 2026', summary: 'Finance Dept Memo 2834-F(P2) raised ROPA 2019 DA/DR by 20 percentage points from 18% to 38%, and ROPA 2009 DA from 171% to 223%.', source: 'WBXPress', url: 'https://wbxpress.com/dearness-allowance-38-october-2026/' },
+          { id: 'n17', date: '2026-07-29', track: 'WB 7th PC', type: 'Official Order', headline: 'Naveen Prakash IAS (Retd.) appointed Chair of WB 7th Pay Commission', summary: 'Resolution 2760-F(P1) modified Resolution 2657-F(P1), appointing former ACS Shri Naveen Prakash, IAS (Retd.) as Chairperson in place of Atanu Chakraborty.', source: 'WBXPress', url: 'https://wbxpress.com/7th-pay-commission-west-bengal/' },
+          { id: 'n18', date: '2026-07-22', track: 'WB 7th PC', type: 'Official Order', headline: 'West Bengal formally constitutes 7th Pay Commission (Res. 2657-F)', summary: 'Finance Department issued Resolution No. 2657-F(P1) constituting the 7th State Pay Commission with a 6-month recommendation window.', source: 'WBXPress', url: 'https://wbxpress.com/7th-pay-commission-west-bengal/' },
+          { id: 'n19', date: '2026-07-17', track: '4th PRC', type: 'Official Order', headline: 'DPE notifies Q3 2026 CPSE IDA rates effective July 1, 2026', summary: 'Department of Public Enterprises issued O.M. dated 17.07.2026 revising quarterly IDA for Board, below-Board executives, and supervisors.', source: 'DPE / DTF', url: 'https://dtf.in/cpses-orders-part-ii-excluding-service-rules/' },
+          { id: 'n20', date: '2026-05-18', track: 'WB 7th PC', type: 'Official Order', headline: 'West Bengal Cabinet gives in-principle approval for 7th Pay Commission', summary: 'State Cabinet at Nabanna granted in-principle approval to form the 7th Pay Commission for state staff, boards, corporations, and aided bodies.', source: 'News On AIR', url: 'https://newsonair.gov.in/west-bengal-cabinet-gives-in-principle-approval-of-7th-pay-commission-for-state-employees/' },
+          { id: 'n21', date: '2026-04-24', track: '4th PRC', type: 'Official Order', headline: 'DPE notifies Q2 2026 CPSE IDA rates effective April 1, 2026', summary: 'Department of Public Enterprises issued O.M. dated 24.04.2026 updating quarterly IDA rates for CPSE executives and non-unionized supervisors.', source: 'DPE / DTF', url: 'https://dtf.in/cpses-orders-part-ii-excluding-service-rules/' },
+          { id: 'n22', date: '2026-04-22', track: '8th CPC', type: 'Official Order', headline: 'Ministry of Finance notifies 60% Central DA effective Jan 1, 2026', summary: 'Department of Expenditure issued formal O.M. dated 22.04.2026 raising Central Govt Dearness Allowance by 2% from 58% to 60%.', source: 'MoF / DTF', url: 'https://dtf.in/?cat=%22.subcatid' },
+          { id: 'n23', date: '2026-03-31', track: '8th CPC', type: 'Official Order', headline: 'MyGov 18-point public consultation questionnaire for 8th CPC closes', summary: 'Public feedback window on MyGov closed as the Commission transitioned into memorandum analysis and regional hearings.', source: 'PayCommissionUpdate', url: 'https://paycommissionupdate.in/when-will-8th-pay-commission-come/' },
+          { id: 'n24', date: '2026-03-13', track: 'WB 7th PC', type: 'Official Order', headline: 'WB Finance Dept notifies Phase-1 DA/DR arrears scheme (Order 997-F)', summary: 'Notification 997-F(P2) laid down modalities to pay Jan 2016–Dec 2019 AICPI DA/DR arrears in two equal installments (March and September 2026).', source: 'WBXPress', url: 'https://wbxpress.com/arrears-da-dearness-relief-pensioners-2026/' },
+          { id: 'n25', date: '2026-03-09', track: '4th PRC', type: 'Official Order', headline: 'MoS Finance tells Lok Sabha no current proposal for centralized CPSE pay panel', summary: 'Written parliamentary reply by MoS Finance Pankaj Chaudhary confirmed no active proposal for a separate centralized pay committee for ~8 lakh non-executives & below-board officers.', source: '8thPC Blog', url: 'https://8thpc.in/blog/psu-pay-revision-2027-4th-prc-guide/' },
+          { id: 'n26', date: '2026-02-05', track: 'WB 7th PC', type: 'Official Order', headline: 'Supreme Court directs West Bengal Govt to pay 2008–2019 DA arrears', summary: 'Apex Court ruled DA safeguards employees against inflation, ordered release of 2008–2019 arrears (~₹41,000 Cr), and formed Justice Indu Malhotra monitoring committee.', source: 'News On AIR', url: 'https://newsonair.gov.in/sc-to-deliver-verdict-on-west-bengal-state-employees-central-rate-da-case-today/' },
+          { id: 'n27', date: '2025-12-09', track: '4th PRC', type: 'Official Order', headline: 'DPE issues consolidated guidelines on Payment of Gratuity for CPSEs', summary: 'DPE O.M. dated 09.12.2025 consolidated CPSE gratuity rules following the 25% ceiling enhancement from ₹20 lakh to ₹25 lakh w.e.f. Oct 1, 2025 after IDA crossed 50%.', source: 'DPE / DTF', url: 'https://dtf.in/?cat=%22.subcatid' },
+          { id: 'n28', date: '2025-12-01', track: '8th CPC', type: 'Official Order', headline: 'Finance Ministry clarifies no proposal to merge DA with Basic Pay', summary: 'MoS Finance Pankaj Chaudhary informed the Lok Sabha that no proposal to merge existing Dearness Allowance into Basic Pay is under consideration ahead of 8th CPC.', source: 'Butter Money', url: 'https://butter.money/blog/posts/dearness-allowance-rate-and-calculation/' },
+          { id: 'n29', date: '2025-11-03', track: '8th CPC', type: 'Official Order', headline: 'Government formally constitutes 8th Central Pay Commission', summary: 'Notified under Chairperson Justice Ranjana Prakash Desai, Part-Time Member Prof. Pulak Ghosh, and Member-Secretary Shri Pankaj Jain at Chanderlok Building, New Delhi.', source: '8cpc.gov.in', url: 'https://8cpc.gov.in/' },
+          { id: 'n30', date: '2025-10-28', track: '8th CPC', type: 'Official Order', headline: 'Union Cabinet approves Terms of Reference (ToR) for 8th CPC', summary: 'Cabinet chaired by PM Narendra Modi approved the 5-point ToR (PIB Release ID 2183289) with an 18-month deadline and Jan 1, 2026 expected baseline.', source: 'PIB India', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2183289' },
+          { id: 'n31', date: '2025-01-16', track: '8th CPC', type: 'Official Order', headline: 'Union Minister Ashwini Vaishnaw announces Cabinet approval of 8th Pay Commission', summary: 'Addressing media in New Delhi, I&B Minister Ashwini Vaishnaw announced PM Narendra Modi-led Cabinet approval to set up the 8th Central Pay Commission ahead of the 2026 cycle.', source: 'DD News', url: 'https://ddnews.gov.in/en/pm-approves-formation-of-8th-pay-commission-for-central-government-employees/' }
+        ]
+      };
+
+      // Optional: Paste your Published Google Sheet CSV URLs here before hosting on GitHub Pages / Netlify
+      const PUBLISHED_NEWS_CSV_URL = '';
+      const PUBLISHED_METRICS_CSV_URL = '';
+
+      const state = {
+        activeTab: 'overview',
+        idaScale: '2017',
+        newsFilter: 'ALL',
+        newsYear: 'ALL',
+        newsSortDesc: true,
+        newsLimit: 10,
+        data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
+        charts: {}
+      };
+
+      function showBanner(msg, type) {
+        const wrap = document.getElementById('sync-banner');
+        const inner = document.getElementById('sync-banner-inner');
+        document.getElementById('sync-banner-text').textContent = msg;
+        wrap.classList.remove('hidden');
+        if (type === 'error') {
+          inner.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 border bg-rose-50 border-rose-200 text-rose-800';
+        } else {
+          inner.className = 'rounded-xl px-4 py-2.5 text-xs font-medium flex items-center justify-between gap-2 border bg-emerald-50 border-emerald-200 text-emerald-800';
+        }
+      }
+
+      function formatINR(num) {
+        return '₹' + Math.round(num).toLocaleString('en-IN');
+      }
+
+      function refreshBoundKPIs() {
+        const d = state.data;
+        document.getElementById('snapshot-badge').innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> As of ${d.snapshotDate}`;
+        document.getElementById('footer-snapshot').textContent = `Last Updated: ${d.snapshotDate}`;
+        document.getElementById('strip-cpc-da').textContent = d.cpc8.currentDaPct + '%';
+        document.getElementById('cpc-da-kpi').textContent = d.cpc8.currentDaPct + '%';
+        document.getElementById('strip-prc-ida').textContent = `${d.prc4.ida2017Curr}% → ~${d.prc4.ida2017Proj}%`;
+        document.getElementById('prc-ida-kpi').textContent = d.prc4.ida2017Curr + '%';
+        document.getElementById('prc-ida-proj-kpi').textContent = d.prc4.ida2017Proj + '%';
+        document.getElementById('strip-wb-da').textContent = d.wb7pc.currentDaPct + '%';
+        document.getElementById('wb-da-kpi').textContent = d.wb7pc.currentDaPct + '%';
+
+        Object.keys(state.charts).forEach(k => {
+          if (state.charts[k]) {
+            state.charts[k].destroy();
+            state.charts[k] = null;
+          }
+        });
+        initChartsForTab(state.activeTab);
+        updateCpcCalc();
+        updateIdaCalc();
+        updateWbCalc();
+        renderNewsFeed();
+      }
+
+      function trackBadge(track) {
+        if (track === '8th CPC') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">8th CPC</span>';
+        if (track === '4th PRC') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">4th PRC</span>';
+        return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200">WB 7th PC</span>';
+      }
+
+      function typeBadge(type) {
+        if ((type || '').toLowerCase().includes('official')) {
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Official Order</span>';
+        }
+        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">News</span>';
+      }
+
+      function isRecentItem(dateStr) {
+        if (!dateStr) return false;
+        const d = new Date(dateStr + 'T00:00:00');
+        if (isNaN(d.getTime())) return false;
+        const diffDays = (Date.now() - d.getTime()) / (1000 * 60 * 60 * 24);
+        return diffDays >= -1 && diffDays <= 7;
+      }
+
+      function updateCountdowns() {
+        const now = new Date();
+        const calcDays = targetIso => Math.max(0, Math.ceil((new Date(targetIso + 'T00:00:00') - now) / (1000 * 60 * 60 * 24)));
+        const elPrc = document.getElementById('cd-prc-ida');
+        const elWb = document.getElementById('cd-wb-report');
+        const elCpc = document.getElementById('cd-cpc-report');
+        if (elPrc) elPrc.textContent = calcDays('2027-01-01');
+        if (elWb) elWb.textContent = calcDays('2027-01-22');
+        if (elCpc) elCpc.textContent = calcDays('2027-05-03');
+      }
+
+      function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showBanner('Copied circular link & summary to clipboard.', 'success');
+          }).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showBanner('Copied circular link & summary to clipboard.', 'success'); }
+        catch (e) { showBanner('Could not copy automatically.', 'error'); }
+        document.body.removeChild(ta);
+      }
+
+      function renderNewsFeed() {
+        const items = (state.data.news || []).map((n, idx) => Object.assign({ id: n.id || ('item-' + idx), type: n.type || 'News' }, n));
+        const sortedAll = items.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        const previewEl = document.getElementById('overview-news-preview');
+        if (previewEl) {
+          previewEl.innerHTML = sortedAll.slice(0, 3).map(n => `
+            <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" class="block p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50/40 border border-slate-200 transition-colors">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-1.5">${trackBadge(n.track)} ${typeBadge(n.type)}</div>
+                <span class="text-[11px] text-slate-400 font-medium">${n.date || ''}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-900 leading-snug">${n.headline}</div>
+              <p class="text-[11px] text-slate-600 mt-1 line-clamp-2">${n.summary || ''}</p>
+              <div class="mt-2 text-[11px] font-semibold text-indigo-600">${n.source || 'Source'} &rarr;</div>
+            </a>
+          `).join('');
+        }
+
+        const q = (document.getElementById('news-search-input').value || '').trim().toLowerCase();
+        const f = state.newsFilter;
+        const yr = state.newsYear;
+        let filtered = items.filter(n => {
+          const matchF = f === 'ALL'
+            || (f === 'OFFICIAL' && (n.type || '').toLowerCase().includes('official'))
+            || n.track === f;
+          const matchY = yr === 'ALL' || (n.date || '').startsWith(yr);
+          const matchQ = !q || (n.headline + ' ' + n.summary + ' ' + n.source + ' ' + n.track + ' ' + n.type).toLowerCase().includes(q);
+          return matchF && matchY && matchQ;
+        });
+
+        filtered.sort((a, b) => state.newsSortDesc ? (b.date || '').localeCompare(a.date || '') : (a.date || '').localeCompare(b.date || ''));
+
+        const visible = filtered.slice(0, state.newsLimit);
+        const listEl = document.getElementById('news-feed-list');
+        if (visible.length === 0) {
+          listEl.innerHTML = '<div class="py-8 text-center text-xs text-slate-400">No matching updates found for this filter.</div>';
+        } else {
+          listEl.innerHTML = visible.map(n => {
+            const newTag = isRecentItem(n.date) ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-rose-600 text-white tracking-wide">NEW</span>' : '';
+            return `
+            <div class="p-4 rounded-xl border border-slate-200 hover:border-indigo-300 bg-slate-50/50 transition-colors flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${newTag}
+                  ${trackBadge(n.track)}
+                  ${typeBadge(n.type)}
+                  <span class="text-xs text-slate-500 font-medium">${n.date || ''}</span>
+                  <span class="text-xs text-slate-400">&bull; ${n.source || ''}</span>
+                </div>
+                <h4 class="text-sm font-bold text-slate-900">${n.headline}</h4>
+                <p class="text-xs text-slate-600 leading-relaxed">${n.summary || ''}</p>
+              </div>
+              <div class="flex sm:flex-col items-center sm:items-end gap-1.5 shrink-0">
+                ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white hover:bg-indigo-50 border border-slate-300 text-xs font-semibold text-indigo-700">Read Source</a>` : ''}
+                <button type="button" data-copy-id="${n.id}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-600">Share</button>
+              </div>
+            </div>
+          `;
+          }).join('');
+
+          listEl.querySelectorAll('[data-copy-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const item = items.find(x => x.id === btn.dataset.copyId);
+              if (item) {
+                copyTextSafe(`${item.headline} (${item.date}, ${item.track}) — ${item.url || ''}`);
+              }
+            });
+          });
+        }
+        const loadMoreBtn = document.getElementById('news-load-more');
+        if (filtered.length > state.newsLimit) {
+          loadMoreBtn.classList.remove('hidden');
+          loadMoreBtn.textContent = `Load More (${filtered.length - state.newsLimit} remaining)`;
+        } else {
+          loadMoreBtn.classList.add('hidden');
+        }
+        document.getElementById('news-count-label').textContent = `Showing ${visible.length} of ${filtered.length} verified updates (Archive since Jan 16, 2025)`;
+      }
+
+      function parseCSVRows(text) {
+        const rows = [];
+        let row = [], val = '', inQuotes = false;
+        for (let i = 0; i < text.length; i++) {
+          const c = text[i], next = text[i + 1];
+          if (c === '"' && inQuotes && next === '"') { val += '"'; i++; }
+          else if (c === '"') { inQuotes = !inQuotes; }
+          else if (c === ',' && !inQuotes) { row.push(val.trim()); val = ''; }
+          else if ((c === '\n' || c === '\r') && !inQuotes) {
+            if (val.length || row.length) { row.push(val.trim()); rows.push(row); row = []; val = ''; }
+          } else { val += c; }
+        }
+        if (val.length || row.length) { row.push(val.trim()); rows.push(row); }
+        return rows;
+      }
+
+      function applySheetCsv(text, sourceLabel) {
+        const rows = parseCSVRows(text);
+        if (rows.length < 2) throw new Error('CSV has no data rows');
+        const headers = rows[0].map(h => h.toLowerCase());
+        if (headers.includes('headline')) {
+          const parsedNews = rows.slice(1).map(r => {
+            const o = {};
+            headers.forEach((h, idx) => o[h] = r[idx] || '');
+            return { id: 'csv-' + (o.date || '') + '-' + (o.headline || '').slice(0, 12), date: o.date, track: o.track, type: o.type || 'News', headline: o.headline, summary: o.summary, source: o.source, url: o.url };
+          }).filter(x => x.headline);
+          if (parsedNews.length) {
+            state.data.news = parsedNews;
+            refreshBoundKPIs();
+            showBanner(`Loaded ${parsedNews.length} latest news updates.`, 'success');
+            return;
+          }
+        }
+        if (headers.includes('key') && headers.includes('value')) {
+          const map = {};
+          rows.slice(1).forEach(r => { if (r[0]) map[r[0].trim()] = r[1]; });
+          if (map.snapshotDate) state.data.snapshotDate = map.snapshotDate;
+          if (map.cpc8_da_pct) state.data.cpc8.currentDaPct = Number(map.cpc8_da_pct);
+          if (map.cpc8_progress_pct) state.data.cpc8.progressPct = Number(map.cpc8_progress_pct);
+          if (map.prc4_ida_2017_curr) state.data.prc4.ida2017Curr = Number(map.prc4_ida_2017_curr);
+          if (map.prc4_ida_2017_proj) state.data.prc4.ida2017Proj = Number(map.prc4_ida_2017_proj);
+          if (map.prc4_ida_2007_curr) state.data.prc4.ida2007Curr = Number(map.prc4_ida_2007_curr);
+          if (map.prc4_ida_2007_proj) state.data.prc4.ida2007Proj = Number(map.prc4_ida_2007_proj);
+          if (map.prc4_progress_pct !== undefined) state.data.prc4.progressPct = Number(map.prc4_progress_pct);
+          if (map.wb7pc_da_pct) state.data.wb7pc.currentDaPct = Number(map.wb7pc_da_pct);
+          if (map.wb7pc_progress_pct) state.data.wb7pc.progressPct = Number(map.wb7pc_progress_pct);
+          refreshBoundKPIs();
+          showBanner(`Updated pay &amp; allowance rates loaded.`, 'success');
+          return;
+        }
+        throw new Error('CSV headers must match News_Feed (Date,Track,Headline,...) or Key_Metrics (Key,Value,...)');
+      }
+
+      function updateCpcCalc() {
+        const basic = Math.max(0, Number(document.getElementById('cpc-basic-input').value) || 0);
+        const factor = Number(document.getElementById('cpc-fitment-slider').value) || 2.0;
+        const currHraRate = Number(document.getElementById('cpc-city-select').value) || 0;
+        // Standard 7th CPC rule: HRA resets from 30/20/10 to 24/16/8 when DA resets to 0%
+        const resetHraRate = currHraRate === 0.30 ? 0.24 : currHraRate === 0.20 ? 0.16 : currHraRate === 0.10 ? 0.08 : 0;
+        const daRate = (state.data.cpc8.currentDaPct || 63) / 100;
+
+        document.getElementById('cpc-fitment-label').textContent = factor.toFixed(2) + 'x';
+
+        const currentGross = basic + (basic * daRate) + (basic * currHraRate);
+        const revisedBasic = basic * factor;
+        const revisedGross = revisedBasic + (revisedBasic * resetHraRate);
+        const gain = revisedGross - currentGross;
+
+        document.getElementById('cpc-out-current').textContent = formatINR(currentGross);
+        document.getElementById('cpc-out-revised').textContent = formatINR(revisedGross);
+        const gainEl = document.getElementById('cpc-out-gain');
+        gainEl.textContent = (gain >= 0 ? '+' : '-') + formatINR(Math.abs(gain));
+        gainEl.className = 'text-base font-extrabold mt-1 ' + (gain >= 0 ? 'text-emerald-700' : 'text-rose-600');
+        document.getElementById('cpc-out-annual').textContent = (gain >= 0 ? '+' : '-') + formatINR(Math.abs(gain * 12)) + '/yr';
+      }
+
+      function updateIdaCalc() {
+        const basic = Math.max(0, Number(document.getElementById('ida-basic-input').value) || 0);
+        const fitment = Number(document.getElementById('prc-fitment-tier').value) || 0.15;
+        const perksRate = Number(document.getElementById('prc-perks-select').value) || 0;
+        const hraRate = Number(document.getElementById('prc-hra-select').value) || 0;
+        const specialRate = Number(document.getElementById('prc-special-select').value) || 0;
+        const p = state.data.prc4;
+        const currRate = (state.idaScale === '2017' ? p.ida2017Curr : p.ida2007Curr) / 100;
+        const projRate = (state.idaScale === '2017' ? p.ida2017Proj : p.ida2007Proj) / 100;
+
+        const currIda = basic * currRate;
+        const projIda = basic * projRate;
+        const diff = projIda - currIda;
+        const perksAmt = basic * perksRate;
+        const hraAmt = basic * hraRate;
+        const specialAmt = basic * specialRate;
+        const currGross = basic + currIda + perksAmt + hraAmt + specialAmt;
+        const superannuation = (basic + currIda) * 0.30;
+        const estBasic = Math.ceil(((basic * (1 + projRate)) * (1 + fitment)) / 10) * 10;
+
+        document.getElementById('ida-out-curr').textContent = formatINR(currIda);
+        document.getElementById('prc-out-perks-hra').textContent = formatINR(perksAmt + hraAmt + specialAmt);
+        document.getElementById('ida-out-diff').textContent = '+' + formatINR(diff) + '/mo';
+        document.getElementById('prc-out-curr-gross').textContent = formatINR(currGross);
+        document.getElementById('prc-out-super').textContent = formatINR(superannuation) + '/mo';
+        document.getElementById('prc-out-basic').textContent = formatINR(estBasic);
+        document.getElementById('ida-out-proj').textContent = "Jan '27 IDA: " + formatINR(projIda);
+      }
+
+      function updateWbCalc() {
+        const basic = Math.max(0, Number(document.getElementById('wb-basic-input').value) || 0);
+        const factor = Number(document.getElementById('wb-fitment-slider').value) || 1.65;
+        const daRate = (state.data.wb7pc.currentDaPct || 38) / 100;
+        document.getElementById('wb-fitment-label').textContent = factor.toFixed(2) + 'x';
+
+        const currHra = Math.min(12000, basic * 0.12);
+        const medical = 500;
+        const currentGross = basic + (basic * daRate) + currHra + medical;
+
+        const revisedBasic = basic * factor;
+        const revisedHra = Math.min(12000, revisedBasic * 0.12);
+        const revisedGross = revisedBasic + revisedHra + medical;
+        const gain = revisedGross - currentGross;
+
+        document.getElementById('wb-out-current').textContent = formatINR(currentGross);
+        document.getElementById('wb-out-revised').textContent = formatINR(revisedGross);
+        const gainEl = document.getElementById('wb-out-gain');
+        gainEl.textContent = (gain >= 0 ? '+' : '-') + formatINR(Math.abs(gain));
+        gainEl.className = 'text-base font-extrabold mt-1 ' + (gain >= 0 ? 'text-emerald-700' : 'text-rose-600');
+        document.getElementById('wb-out-annual').textContent = (gain >= 0 ? '+' : '-') + formatINR(Math.abs(gain * 12)) + '/yr';
+      }
+
+      function initChartsForTab(tab) {
+        const d = state.data;
+        if (tab === 'overview') {
+          if (!state.charts.overview) {
+            const ctx = document.getElementById('overviewProgressChart').getContext('2d');
+            state.charts.overview = new Chart(ctx, {
+              type: 'bar',
+              data: {
+                labels: ['8th CPC (Central Govt)', '4th PRC (CPSEs)', 'WB 7th Pay Comm.'],
+                datasets: [{
+                  label: 'Statutory Progress (%)',
+                  data: [d.cpc8.progressPct, d.prc4.progressPct, d.wb7pc.progressPct],
+                  backgroundColor: ['#4f46e5', '#f59e0b', '#9333ea'],
+                  borderRadius: 8,
+                  barThickness: 32
+                }]
+              },
+              options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                  x: { min: 0, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+                  y: { grid: { display: false } }
+                },
+                plugins: {
+                  legend: { display: false },
+                  tooltip: { callbacks: { label: ctx => ` ${ctx.raw}% of statutory stages completed` } }
+                }
+              }
+            });
+          }
+          if (!state.charts.daBench) {
+            const ctx2 = document.getElementById('overviewDaBenchmarkChart').getContext('2d');
+            state.charts.daBench = new Chart(ctx2, {
+              type: 'bar',
+              data: {
+                labels: ['Central Govt (7th CPC)', 'CPSE (2017 Scale IDA)', 'CPSE (Jan \'27 Est.)', 'West Bengal (ROPA \'19)'],
+                datasets: [{
+                  label: 'Active Allowance Rate (%)',
+                  data: [d.cpc8.currentDaPct, d.prc4.ida2017Curr, d.prc4.ida2017Proj, d.wb7pc.currentDaPct],
+                  backgroundColor: ['#4f46e5', '#f59e0b', '#10b981', '#9333ea'],
+                  borderRadius: 8,
+                  barThickness: 36
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                  y: { beginAtZero: true, max: 75, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+                  x: { grid: { display: false } }
+                },
+                plugins: { legend: { display: false } }
+              }
+            });
+          }
+        }
+
+        if (tab === 'cpc8' && !state.charts.cpcDa) {
+          const ctx = document.getElementById('cpcDaChart').getContext('2d');
+          state.charts.cpcDa = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: d.cpc8.daLabels,
+              datasets: [{
+                label: 'Central Govt DA / DR (%)',
+                data: d.cpc8.daValues,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79, 70, 229, 0.14)',
+                fill: true,
+                tension: 0.25,
+                pointRadius: 5,
+                pointBackgroundColor: '#4f46e5'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { min: 50, max: 68, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+              },
+              plugins: { legend: { display: false } }
+            }
+          });
+        }
+
+        if (tab === 'prc4' && !state.charts.prcLag) {
+          const ctx = document.getElementById('prcLagChart').getContext('2d');
+          state.charts.prcLag = new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['2nd PRC (2007 Cycle)', '3rd PRC (2017 Cycle)'],
+              datasets: [{
+                label: 'Months Past Jan 1 Until Final DPE Order',
+                data: [23, 7],
+                backgroundColor: ['#f59e0b', '#0ea5e9'],
+                borderRadius: 8,
+                barThickness: 48
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { beginAtZero: true, max: 28, title: { display: true, text: 'Months After Due Date' }, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+              },
+              plugins: { legend: { display: false } }
+            }
+          });
+        }
+
+        if (tab === 'wb7pc' && !state.charts.wbDaCompare) {
+          const ctx = document.getElementById('wbDaCompareChart').getContext('2d');
+          state.charts.wbDaCompare = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: d.wb7pc.daLabels,
+              datasets: [{
+                label: 'West Bengal DA (ROPA 2019 %)',
+                data: d.wb7pc.daValues,
+                borderColor: '#9333ea',
+                backgroundColor: 'rgba(147, 51, 234, 0.14)',
+                fill: true,
+                tension: 0.2,
+                pointRadius: 5,
+                pointBackgroundColor: '#9333ea'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              scales: {
+                y: { beginAtZero: true, max: 45, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+                x: { grid: { display: false } }
+              },
+              plugins: { legend: { display: false } }
+            }
+          });
+        }
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        ['overview', 'cpc8', 'prc4', 'wb7pc', 'news'].forEach(t => {
+          document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        });
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isActive = btn.dataset.tab === tab;
+          btn.classList.toggle('active', isActive);
+          if (!isActive) {
+            btn.classList.add('text-slate-300');
+          } else {
+            btn.classList.remove('text-slate-300');
+          }
+        });
+        initChartsForTab(tab);
+      }
+
+      function applyIncomingJson(parsed, sourceLabel) {
+        if (parsed.snapshotDate) state.data.snapshotDate = parsed.snapshotDate;
+        if (parsed.cpc8) state.data.cpc8 = Object.assign({}, state.data.cpc8, parsed.cpc8);
+        if (parsed.prc4) state.data.prc4 = Object.assign({}, state.data.prc4, parsed.prc4);
+        if (parsed.wb7pc) state.data.wb7pc = Object.assign({}, state.data.wb7pc, parsed.wb7pc);
+        refreshBoundKPIs();
+        showBanner(`Latest updates loaded (${state.data.snapshotDate}).`, 'success');
+      }
+
+      if (PUBLISHED_NEWS_CSV_URL) {
+        fetch(PUBLISHED_NEWS_CSV_URL).then(r => r.ok ? r.text() : '').then(t => { if (t) applySheetCsv(t, 'Google Sheet News_Feed'); }).catch(() => {});
+      }
+      if (PUBLISHED_METRICS_CSV_URL) {
+        fetch(PUBLISHED_METRICS_CSV_URL).then(r => r.ok ? r.text() : '').then(t => { if (t) applySheetCsv(t, 'Google Sheet Key_Metrics'); }).catch(() => {});
+      }
+
+      if (window.location && window.location.protocol === 'https:') {
+        fetch(new URL('data.json', window.location.href).href)
+          .then(r => (r.ok ? r.json() : null))
+          .then(json => {
+            if (json && typeof json === 'object') {
+              applyIncomingJson(json, 'data.json');
+            }
+          })
+          .catch(() => {});
+      }
+
+      // Wire events
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-jump]').forEach(card => {
+        card.addEventListener('click', () => switchTab(card.dataset.jump));
+      });
+      document.querySelectorAll('[data-cpc-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-cpc-preset]').forEach(b => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          document.getElementById('cpc-basic-input').value = btn.dataset.cpcPreset;
+          updateCpcCalc();
+        });
+      });
+
+      document.getElementById('close-sync-banner').addEventListener('click', () => {
+        document.getElementById('sync-banner').classList.add('hidden');
+      });
+
+      document.getElementById('cpc-basic-input').addEventListener('input', updateCpcCalc);
+      document.getElementById('cpc-fitment-slider').addEventListener('input', updateCpcCalc);
+      document.getElementById('cpc-city-select').addEventListener('change', updateCpcCalc);
+
+      document.getElementById('wb-basic-input').addEventListener('input', updateWbCalc);
+      document.getElementById('wb-fitment-slider').addEventListener('input', updateWbCalc);
+
+      document.getElementById('ida-scale-2017').addEventListener('click', () => {
+        state.idaScale = '2017';
+        document.getElementById('ida-scale-2017').className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-slate-900 bg-slate-900 text-white';
+        document.getElementById('ida-scale-2007').className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
+        updateIdaCalc();
+      });
+      document.getElementById('ida-scale-2007').addEventListener('click', () => {
+        state.idaScale = '2007';
+        document.getElementById('ida-scale-2007').className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-slate-900 bg-slate-900 text-white';
+        document.getElementById('ida-scale-2017').className = 'px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50';
+        updateIdaCalc();
+      });
+      document.getElementById('ida-basic-input').addEventListener('input', updateIdaCalc);
+      document.getElementById('prc-fitment-tier').addEventListener('change', updateIdaCalc);
+      document.getElementById('prc-perks-select').addEventListener('change', updateIdaCalc);
+      document.getElementById('prc-hra-select').addEventListener('change', updateIdaCalc);
+      document.getElementById('prc-special-select').addEventListener('change', updateIdaCalc);
+
+      document.getElementById('news-search-input').addEventListener('input', renderNewsFeed);
+      document.getElementById('news-sort-btn').addEventListener('click', () => {
+        state.newsSortDesc = !state.newsSortDesc;
+        document.getElementById('news-sort-label').textContent = state.newsSortDesc ? 'Newest First' : 'Oldest First';
+        renderNewsFeed();
+      });
+      document.querySelectorAll('.news-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.newsFilter = btn.dataset.newsPill;
+          state.newsLimit = 10;
+          document.querySelectorAll('.news-pill').forEach(p => {
+            const active = p.dataset.newsPill === state.newsFilter;
+            if (active) {
+              p.className = 'news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white';
+            } else if (p.dataset.newsPill === 'OFFICIAL') {
+              p.className = 'news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100';
+            } else {
+              p.className = 'news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+            }
+          });
+          renderNewsFeed();
+        });
+      });
+      document.getElementById('news-year-filter').addEventListener('change', e => {
+        state.newsYear = e.target.value;
+        state.newsLimit = 10;
+        renderNewsFeed();
+      });
+      document.getElementById('news-load-more').addEventListener('click', () => {
+        state.newsLimit += 15;
+        renderNewsFeed();
+      });
+      updateCountdowns();
+
+      // Init
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+      updateCpcCalc();
+      updateIdaCalc();
+      updateWbCalc();
+      renderNewsFeed();
+      initChartsForTab('overview');
+    })();
+  </script>
+</body>
+</html>

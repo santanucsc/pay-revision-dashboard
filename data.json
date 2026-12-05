@@ -1,0 +1,356 @@
+{
+  "snapshotDate": "Dec 5, 2026",
+  "cpc8": {
+    "currentDaPct": 63,
+    "daLabels": [
+      "Jan 2025",
+      "Jul 2025",
+      "Jan 2026",
+      "Jul 2026 (Current)"
+    ],
+    "daValues": [
+      55,
+      58,
+      60,
+      63
+    ],
+    "progressPct": 40
+  },
+  "prc4": {
+    "ida2017Curr": 59.1,
+    "ida2017Proj": 62.3,
+    "ida2007Curr": 249.2,
+    "ida2007Proj": 256.3,
+    "progressPct": 0
+  },
+  "wb7pc": {
+    "currentDaPct": 38,
+    "daLabels": [
+      "Pre-Mar 24",
+      "Mar 2024",
+      "Apr 2024",
+      "Apr 2025",
+      "Oct 2026 (Current)"
+    ],
+    "daValues": [
+      6,
+      10,
+      14,
+      18,
+      38
+    ],
+    "progressPct": 60
+  },
+  "news": [
+    {
+      "id": "n01",
+      "date": "2026-12-02",
+      "track": "8th CPC",
+      "type": "News",
+      "headline": "Govt panel proposes biggest CPI-IW overhaul since 2016",
+      "summary": "MoLE Index Review Committee proposed COICOP 2018 classification and adding online/OTT services to CPI-IW, impacting future DA and 8th CPC fitment.",
+      "source": "Upstox News",
+      "url": "https://upstox.com/news/personal-finance/latest-updates/8th-pay-commission-govt-panel-proposes-biggest-cpi-iw-overhaul-since-2016-what-it-means-for-da-and-salaries/article-204336/"
+    },
+    {
+      "id": "n02",
+      "date": "2026-12-01",
+      "track": "4th PRC",
+      "type": "News",
+      "headline": "Oct CPI-IW rises to 156.7; Jan 2027 CPSE IDA projected at 62.3%",
+      "summary": "With Sep (155.5) and Oct (156.7) CPI-IW official, 2017 scale IDA is projected to jump +3.2 pts from 59.1% to 62.3% on Jan 1, 2027 (2007 scale: 249.2% to 256.3%).",
+      "source": "8thPC Blog",
+      "url": "https://8thpc.in/blog/expected-psu-ida-january-2027-calculator/"
+    },
+    {
+      "id": "n03",
+      "date": "2026-11-30",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "WB 7th Pay Commission closes online representation window",
+      "summary": "Stakeholder and employee memorandum submissions on the official West Bengal 7th State Pay Commission portal (7spc.wb.gov.in) closed on Nov 30, 2026.",
+      "source": "7spc.wb.gov.in",
+      "url": "https://7spc.wb.gov.in/"
+    },
+    {
+      "id": "n04",
+      "date": "2026-11-23",
+      "track": "8th CPC",
+      "type": "News",
+      "headline": "Employee federations (BPMS) submit second-round demands to 8th CPC",
+      "summary": "BPMS met 8th CPC Chair demanding 6% annual increment, 50% DA merger, OPS restoration, 5 MACP upgrades, and 1:10 pay ratio; recommendations remain awaited.",
+      "source": "Utkarsh",
+      "url": "https://utkarsh.com/hi/current-affairs/national/national-banking-and-finance/8th-central-pay-commission-bpms-demands-6-annual-increment-50-da-merger-ops-restoration-and-5-macp-upgrades"
+    },
+    {
+      "id": "n05",
+      "date": "2026-11-17",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "DPPW issues O.M. revising 5th CPC Dearness Relief effective July 1, 2026",
+      "summary": "Department of Pension & Pensioners Welfare notified revised Dearness Relief rates for employees continuing on pre-revised 5th CPC pay scales.",
+      "source": "DPPW / DTF",
+      "url": "https://dtf.in/page/4/?cat=%5C%22.%24subcatid.%5C"
+    },
+    {
+      "id": "n06",
+      "date": "2026-11-07",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "West Bengal expands 7th Pay Commission review to education staff",
+      "summary": "State notification expanded 7th PC scope to non-teaching staff of state-aided universities, WBBSE, WBCHSE, and WB Board of Madrasah Education.",
+      "source": "ET Government",
+      "url": "https://government.economictimes.indiatimes.com/news/governance/west-bengal-govt-expands-7th-pay-commission-review-to-education-staff/135612671"
+    },
+    {
+      "id": "n07",
+      "date": "2026-11-04",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "DPPW issues O.M. revising Central Pensioners Dearness Relief to 63%",
+      "summary": "Formal Dearness Relief order issued for 68.71 lakh Central Government pensioners and family pensioners effective July 1, 2026.",
+      "source": "DPPW / DTF",
+      "url": "https://dtf.in/?cat=%22.subcatid"
+    },
+    {
+      "id": "n08",
+      "date": "2026-11-04",
+      "track": "8th CPC",
+      "type": "News",
+      "headline": "8th CPC completes one year of mandate; enters evidence synthesis phase",
+      "summary": "Marking one full year since its Nov 3, 2025 constitution, the Commission entered final evidence synthesis ahead of its May 2027 18-month deadline.",
+      "source": "8thPaySalaryCalc",
+      "url": "https://www.8thpaysalarycalc.in/8th-pay-commission-official-notifications/"
+    },
+    {
+      "id": "n09",
+      "date": "2026-10-29",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "Ministry of Finance issues O.M. notifying 63% DA effective July 1, 2026",
+      "summary": "Department of Expenditure issued formal Office Memoranda implementing the 3% DA hike for 7th CPC, 6th CPC, and 5th CPC Central Government staff.",
+      "source": "MoF / DTF",
+      "url": "https://dtf.in/?cat=%22.subcatid"
+    },
+    {
+      "id": "n10",
+      "date": "2026-10-28",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "Union Cabinet approves 3% DA & DR hike to 63% effective July 1, 2026",
+      "summary": "Approved for 48.54 lakh serving employees and 68.71 lakh pensioners at an estimated annual fiscal cost of ₹10,016.10 crore.",
+      "source": "Ujjivan SFB",
+      "url": "https://www.ujjivansfb.bank.in/banking-blogs/personal-finance/dearness-allowance-hike-63-percent-arrears-calculation"
+    },
+    {
+      "id": "n11",
+      "date": "2026-10-27",
+      "track": "4th PRC",
+      "type": "Official Order",
+      "headline": "DPE notifies Q4 2026 CPSE IDA rates effective October 1, 2026",
+      "summary": "DPE issued Office Memorandum revising quarterly Industrial Dearness Allowance rates for CPSE executives and supervisors (59.1% on 2017 pay scales).",
+      "source": "DPE / DTF",
+      "url": "https://dtf.in/cpses-orders-part-ii-excluding-service-rules/"
+    },
+    {
+      "id": "n12",
+      "date": "2026-10-22",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "8th CPC conducts Mumbai regional stakeholder hearings (Oct 22–23)",
+      "summary": "Commission held two-day stakeholder interactions in Mumbai, concluding its Phase-1 regional consultations across major Indian hubs.",
+      "source": "8cpc.gov.in",
+      "url": "https://8cpc.gov.in/"
+    },
+    {
+      "id": "n13",
+      "date": "2026-10-07",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "8th CPC holds Bengaluru stakeholder consultations (Oct 7–8)",
+      "summary": "Commission met central employee associations, technical bodies, and pensioners in Bengaluru as part of nationwide hearings.",
+      "source": "8cpc.gov.in",
+      "url": "https://8cpc.gov.in/"
+    },
+    {
+      "id": "n14",
+      "date": "2026-09-16",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "8th CPC conducts Chandigarh regional hearings (Sep 16–18)",
+      "summary": "Three-day stakeholder interaction programme conducted in Chandigarh covering northern zone central departments and unions.",
+      "source": "8cpc.gov.in",
+      "url": "https://8cpc.gov.in/"
+    },
+    {
+      "id": "n15",
+      "date": "2026-08-31",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "8th CPC conducts Jaipur, Rajasthan stakeholder visits (Aug 31–Sep 1)",
+      "summary": "Commission visited Jaipur for structured consultations with state authorities and central government employee federations.",
+      "source": "8cpc.gov.in",
+      "url": "https://8cpc.gov.in/"
+    },
+    {
+      "id": "n16",
+      "date": "2026-08-04",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "West Bengal Finance Dept notifies 38% DA/DR effective Oct 1, 2026",
+      "summary": "Finance Dept Memo 2834-F(P2) raised ROPA 2019 DA/DR by 20 percentage points from 18% to 38%, and ROPA 2009 DA from 171% to 223%.",
+      "source": "WBXPress",
+      "url": "https://wbxpress.com/dearness-allowance-38-october-2026/"
+    },
+    {
+      "id": "n17",
+      "date": "2026-07-29",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "Naveen Prakash IAS (Retd.) appointed Chair of WB 7th Pay Commission",
+      "summary": "Resolution 2760-F(P1) modified Resolution 2657-F(P1), appointing former ACS Shri Naveen Prakash, IAS (Retd.) as Chairperson in place of Atanu Chakraborty.",
+      "source": "WBXPress",
+      "url": "https://wbxpress.com/7th-pay-commission-west-bengal/"
+    },
+    {
+      "id": "n18",
+      "date": "2026-07-22",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "West Bengal formally constitutes 7th Pay Commission (Res. 2657-F)",
+      "summary": "Finance Department issued Resolution No. 2657-F(P1) constituting the 7th State Pay Commission with a 6-month recommendation window.",
+      "source": "WBXPress",
+      "url": "https://wbxpress.com/7th-pay-commission-west-bengal/"
+    },
+    {
+      "id": "n19",
+      "date": "2026-07-17",
+      "track": "4th PRC",
+      "type": "Official Order",
+      "headline": "DPE notifies Q3 2026 CPSE IDA rates effective July 1, 2026",
+      "summary": "Department of Public Enterprises issued O.M. dated 17.07.2026 revising quarterly IDA for Board, below-Board executives, and supervisors.",
+      "source": "DPE / DTF",
+      "url": "https://dtf.in/cpses-orders-part-ii-excluding-service-rules/"
+    },
+    {
+      "id": "n20",
+      "date": "2026-05-18",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "West Bengal Cabinet gives in-principle approval for 7th Pay Commission",
+      "summary": "State Cabinet at Nabanna granted in-principle approval to form the 7th Pay Commission for state staff, boards, corporations, and aided bodies.",
+      "source": "News On AIR",
+      "url": "https://newsonair.gov.in/west-bengal-cabinet-gives-in-principle-approval-of-7th-pay-commission-for-state-employees/"
+    },
+    {
+      "id": "n21",
+      "date": "2026-04-24",
+      "track": "4th PRC",
+      "type": "Official Order",
+      "headline": "DPE notifies Q2 2026 CPSE IDA rates effective April 1, 2026",
+      "summary": "Department of Public Enterprises issued O.M. dated 24.04.2026 updating quarterly IDA rates for CPSE executives and non-unionized supervisors.",
+      "source": "DPE / DTF",
+      "url": "https://dtf.in/cpses-orders-part-ii-excluding-service-rules/"
+    },
+    {
+      "id": "n22",
+      "date": "2026-04-22",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "Ministry of Finance notifies 60% Central DA effective Jan 1, 2026",
+      "summary": "Department of Expenditure issued formal O.M. dated 22.04.2026 raising Central Govt Dearness Allowance by 2% from 58% to 60%.",
+      "source": "MoF / DTF",
+      "url": "https://dtf.in/?cat=%22.subcatid"
+    },
+    {
+      "id": "n23",
+      "date": "2026-03-31",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "MyGov 18-point public consultation questionnaire for 8th CPC closes",
+      "summary": "Public feedback window on MyGov closed as the Commission transitioned into memorandum analysis and regional hearings.",
+      "source": "PayCommissionUpdate",
+      "url": "https://paycommissionupdate.in/when-will-8th-pay-commission-come/"
+    },
+    {
+      "id": "n24",
+      "date": "2026-03-13",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "WB Finance Dept notifies Phase-1 DA/DR arrears scheme (Order 997-F)",
+      "summary": "Notification 997-F(P2) laid down modalities to pay Jan 2016–Dec 2019 AICPI DA/DR arrears in two equal installments (March and September 2026).",
+      "source": "WBXPress",
+      "url": "https://wbxpress.com/arrears-da-dearness-relief-pensioners-2026/"
+    },
+    {
+      "id": "n25",
+      "date": "2026-03-09",
+      "track": "4th PRC",
+      "type": "Official Order",
+      "headline": "MoS Finance tells Lok Sabha no current proposal for centralized CPSE pay panel",
+      "summary": "Written parliamentary reply by MoS Finance Pankaj Chaudhary confirmed no active proposal for a separate centralized pay committee for ~8 lakh non-executives & below-board officers.",
+      "source": "8thPC Blog",
+      "url": "https://8thpc.in/blog/psu-pay-revision-2027-4th-prc-guide/"
+    },
+    {
+      "id": "n26",
+      "date": "2026-02-05",
+      "track": "WB 7th PC",
+      "type": "Official Order",
+      "headline": "Supreme Court directs West Bengal Govt to pay 2008–2019 DA arrears",
+      "summary": "Apex Court ruled DA safeguards employees against inflation, ordered release of 2008–2019 arrears (~₹41,000 Cr), and formed Justice Indu Malhotra monitoring committee.",
+      "source": "News On AIR",
+      "url": "https://newsonair.gov.in/sc-to-deliver-verdict-on-west-bengal-state-employees-central-rate-da-case-today/"
+    },
+    {
+      "id": "n27",
+      "date": "2025-12-09",
+      "track": "4th PRC",
+      "type": "Official Order",
+      "headline": "DPE issues consolidated guidelines on Payment of Gratuity for CPSEs",
+      "summary": "DPE O.M. dated 09.12.2025 consolidated CPSE gratuity rules following the 25% ceiling enhancement from ₹20 lakh to ₹25 lakh w.e.f. Oct 1, 2025 after IDA crossed 50%.",
+      "source": "DPE / DTF",
+      "url": "https://dtf.in/?cat=%22.subcatid"
+    },
+    {
+      "id": "n28",
+      "date": "2025-12-01",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "Finance Ministry clarifies no proposal to merge DA with Basic Pay",
+      "summary": "MoS Finance Pankaj Chaudhary informed the Lok Sabha that no proposal to merge existing Dearness Allowance into Basic Pay is under consideration ahead of 8th CPC.",
+      "source": "Butter Money",
+      "url": "https://butter.money/blog/posts/dearness-allowance-rate-and-calculation/"
+    },
+    {
+      "id": "n29",
+      "date": "2025-11-03",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "Government formally constitutes 8th Central Pay Commission",
+      "summary": "Notified under Chairperson Justice Ranjana Prakash Desai, Part-Time Member Prof. Pulak Ghosh, and Member-Secretary Shri Pankaj Jain at Chanderlok Building, New Delhi.",
+      "source": "8cpc.gov.in",
+      "url": "https://8cpc.gov.in/"
+    },
+    {
+      "id": "n30",
+      "date": "2025-10-28",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "Union Cabinet approves Terms of Reference (ToR) for 8th CPC",
+      "summary": "Cabinet chaired by PM Narendra Modi approved the 5-point ToR (PIB Release ID 2183289) with an 18-month deadline and Jan 1, 2026 expected baseline.",
+      "source": "PIB India",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2183289"
+    },
+    {
+      "id": "n31",
+      "date": "2025-01-16",
+      "track": "8th CPC",
+      "type": "Official Order",
+      "headline": "Union Minister Ashwini Vaishnaw announces Cabinet approval of 8th Pay Commission",
+      "summary": "Addressing media in New Delhi, I&B Minister Ashwini Vaishnaw announced PM Narendra Modi-led Cabinet approval to set up the 8th Central Pay Commission ahead of the 2026 cycle.",
+      "source": "DD News",
+      "url": "https://ddnews.gov.in/en/pm-approves-formation-of-8th-pay-commission-for-central-government-employees/"
+    }
+  ]
+}
