@@ -120,7 +120,11 @@ def main():
     data["news"] = existing[:MAX_ITEMS]
 
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
-    data["snapshotDate"] = now_ist.strftime("%b %-d, %Y") if os.name != "nt" else now_ist.strftime("%b %d, %Y")
+    data["snapshotDate"] = (
+    now_ist.strftime("%b %-d, %Y · %I:%M %p IST")
+    if os.name != "nt"
+    else now_ist.strftime("%b %d, %Y · %I:%M %p IST")
+)
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
