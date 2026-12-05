@@ -3,7 +3,7 @@ name: Daily Pay Revision News Update
 on:
   schedule:
     # Runs daily at 02:30 UTC (8:00 AM IST)
-    - cron: '30 2 * * *'
+    - cron: '0 */2 * * *'
   workflow_dispatch:
 
 permissions:
