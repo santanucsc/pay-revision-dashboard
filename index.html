@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>India Public Sector Pay Intelligence Dashboard — Dec 2026</title>
+  <title>India Pay Revision Hub</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -58,11 +58,11 @@
           <div>
             <div class="flex items-center gap-2">
               <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
-                Public Sector Pay Revision Intelligence
+                India Pay Revision Hub
               </h1>
             </div>
             <p class="text-xs text-slate-300/80 mt-0.5">
-              8th Central Pay Commission &bull; 4th PRC (CPSEs) &bull; West Bengal 7th Pay Commission
+              Independent Informational Tracker &bull; 8th CPC &bull; 4th PRC (CPSEs) &bull; West Bengal 7th Pay Commission
             </p>
           </div>
         </div>
@@ -92,6 +92,10 @@
         <button type="button" data-tab="wb7pc" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="building-2" class="w-4 h-4"></i>
           WB 7th Pay Comm.
+        </button>
+        <button type="button" data-tab="dacalc" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          DA / IDA Calculator
         </button>
         <button type="button" data-tab="news" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="newspaper" class="w-4 h-4"></i>
@@ -177,11 +181,11 @@
           <div>
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">CPSEs / PSUs</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Not Constituted</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Awaiting Notification</span>
             </div>
             <h2 class="text-lg font-extrabold text-slate-900 mt-2">4th Pay Revision Committee</h2>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              No committee or chairperson notified ahead of the <strong>Jan 1, 2027</strong> cycle due date. March 9, 2026 Lok Sabha reply confirmed no active proposal yet.
+              The 10-year 3rd PRC cycle runs through Dec 31, 2026. As per public records, no 4th PRC notification has been issued yet; quarterly IDA revisions continue.
             </p>
             <div class="mt-4">
               <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
@@ -254,7 +258,7 @@
               <h3 class="text-base font-bold text-slate-900">Current Dearness Allowance Benchmark</h3>
               <p class="text-xs text-slate-500">Active DA/IDA percentages as of December 2026</p>
             </div>
-            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Verified Rates</span>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Reference Rates</span>
           </div>
           <div class="relative h-60">
             <canvas id="overviewDaBenchmarkChart"></canvas>
@@ -345,7 +349,7 @@
           <div>
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="newspaper" class="w-4 h-4 text-indigo-600"></i>
-              Latest Verified News &amp; Official Circulars
+              Latest News &amp; Circular Updates
             </h3>
             <p class="text-xs text-slate-500">Recent notifications, orders, and pay commission developments</p>
           </div>
@@ -417,7 +421,7 @@
             <div class="flex items-center justify-between gap-2 mb-3">
               <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
                 <i data-lucide="file-check-2" class="w-4 h-4 text-indigo-600"></i>
-                5 Official Terms of Reference (PIB Release ID: 2183289)
+                Key Terms of Reference Highlights (Ref: PIB PRID 2183289)
               </h3>
               <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">Oct 28, 2025</span>
             </div>
@@ -558,9 +562,9 @@
       <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3">
         <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 mt-0.5 shrink-0"></i>
         <div class="text-sm text-amber-950">
-          <div class="font-bold">4th Pay Revision Committee (4th PRC) Still Unconstituted Ahead of Jan 1, 2027</div>
+          <div class="font-bold">4th Pay Revision Committee (4th PRC) — Current Status</div>
           <p class="text-xs text-amber-900/90 mt-1 leading-relaxed">
-            The current 10-year 3rd PRC cycle ends <strong>Dec 31, 2026</strong>, yet no chairperson or panel has been notified as of Dec 5, 2026. In a <strong>March 9, 2026</strong> Lok Sabha written reply, MoS Finance Pankaj Chaudhary stated there is no proposal under consideration for a separate centralized pay committee for ~8 lakh non-executives and below-board officers. January 2027 payslips will therefore carry only the quarterly IDA revision.
+            The 10-year 3rd PRC cycle runs through <strong>Dec 31, 2026</strong>. As per publicly available records as of Dec 5, 2026, no formal notification constituting the 4th PRC has been issued, and a <strong>March 9, 2026</strong> Lok Sabha written reply noted that no proposal for a separate centralized pay committee for non-executives and below-board officers was under consideration. Until any new order is notified, quarterly IDA revisions continue under existing DPE guidelines.
           </p>
         </div>
       </div>
@@ -965,6 +969,201 @@
       </div>
     </section>
 
+    <!-- ==================== TAB 5: OFFICIAL DA / IDA CALCULATOR ==================== -->
+    <section id="view-dacalc" class="hidden space-y-6">
+      <!-- Interactive Month-by-Month CPI-IW & Expected DA / IDA Table (Dec 2025 – Dec 2026) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="table-2" class="w-5 h-5 text-indigo-600"></i>
+              Expected DA (7th CPC) &amp; IDA (3rd PRC / 2nd PRC) from Jan 2027 — Monthly CPI-IW Sheet
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Enter expected <strong>Nov 2026</strong> and <strong>Dec 2026</strong> All-India CPI-IW (2016=100) values below to calculate live Jan 2027 IDA &amp; 7th CPC DA.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 self-start">
+            Linking Factor: 2.88
+          </span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-900 text-white text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold">Month</th>
+                <th class="py-3 px-3 font-bold text-center">All-India CPI-IW (2016=100)</th>
+                <th class="py-3 px-3 font-bold text-center text-amber-300">3rd PRC IDA (2017 Scale)</th>
+                <th class="py-3 px-3 font-bold text-center text-sky-300">2nd PRC IDA (2007 Scale)</th>
+                <th class="py-3 px-3 font-bold text-center text-indigo-300">7th CPC DA (12-Mo Avg)</th>
+                <th class="py-3 px-3 font-bold text-center">Effective From</th>
+              </tr>
+            </thead>
+            <tbody id="cpi-monthly-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+          <span>Highlighted rows mark official quarterly IDA / semi-annual DA effective dates. Type Nov &amp; Dec 2026 index values to test scenarios—the calculators below sync automatically.</span>
+          <button type="button" id="cpi-reset-est" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold">Reset Nov/Dec to 156.7</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- 7th CPC DA Calculator -->
+        <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-indigo-600 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="scale" class="w-4 h-4 text-indigo-600"></i>
+                7th CPC DA Calculator (Central Govt)
+              </h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Base: 261.42</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Indicative semi-annual formula using 12-month average All-India CPI-IW (2016=100) &times; 2.88 linking factor, floored to whole integer %.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+              <div>
+                <label for="calc7-cpi" class="block text-xs font-semibold text-slate-700 mb-1">12-Month Avg CPI-IW (2016=100)</label>
+                <input id="calc7-cpi" type="number" step="0.01" min="90" max="250" value="148.00" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label for="calc7-basic" class="block text-xs font-semibold text-slate-700 mb-1">7th CPC Basic Pay (₹)</label>
+                <input id="calc7-basic" type="number" step="100" min="18000" max="250000" value="56100" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 mb-4">
+              <div class="font-bold text-slate-700">Live Formula Breakdown</div>
+              <div id="calc7-step1" class="text-slate-600">2001-Base Index: 148.00 &times; 2.88 = <strong>426.24</strong></div>
+              <div id="calc7-step2" class="text-slate-600">Exact DA: ((426.24 &minus; 261.42) / 261.42) &times; 100 = <strong>63.05%</strong></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+              <div class="text-[11px] text-indigo-700 font-medium">Payable 7th CPC DA</div>
+              <div id="calc7-da-pct" class="text-xl font-extrabold text-indigo-900 mt-0.5">63%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] text-emerald-700 font-medium">Monthly DA (₹)</div>
+              <div id="calc7-da-amt" class="text-base font-extrabold text-emerald-800 mt-1">₹35,343</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] text-slate-500 font-medium">Basic + DA (₹)</div>
+              <div id="calc7-total" class="text-base font-extrabold text-slate-900 mt-1">₹91,443</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3rd PRC IDA Calculator -->
+        <div class="bg-white rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 p-5 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="factory" class="w-4 h-4 text-amber-600"></i>
+                3rd PRC IDA Calculator (CPSEs)
+              </h2>
+              <span id="calc3-base-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Base: 277.33</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Indicative quarterly formula using 3-month average CPI-IW (2016=100) &times; 2.88 linking factor, rounded to 0.1%.</p>
+
+            <div class="grid grid-cols-3 gap-2.5 mb-3">
+              <div>
+                <label for="calc3-m1" class="block text-[11px] font-semibold text-slate-700 mb-1">Month 1 (Sep '26)</label>
+                <input id="calc3-m1" type="number" step="0.1" min="90" max="250" value="155.5" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="calc3-m2" class="block text-[11px] font-semibold text-slate-700 mb-1">Month 2 (Oct '26)</label>
+                <input id="calc3-m2" type="number" step="0.1" min="90" max="250" value="156.7" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="calc3-m3" class="block text-[11px] font-semibold text-slate-700 mb-1">Month 3 (Nov Est.)</label>
+                <input id="calc3-m3" type="number" step="0.1" min="90" max="250" value="156.7" class="w-full rounded-xl border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+              <div>
+                <label for="calc3-basic" class="block text-xs font-semibold text-slate-700 mb-1">CPSE Basic Pay (₹)</label>
+                <input id="calc3-basic" type="number" step="500" min="10000" max="370000" value="60000" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              </div>
+              <div>
+                <label for="calc3-scale" class="block text-xs font-semibold text-slate-700 mb-1">PRC Pay Scale Link Point</label>
+                <select id="calc3-scale" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                  <option value="277.33">3rd PRC — 2017 Scale (277.33)</option>
+                  <option value="126.33">2nd PRC — 2007 Scale (126.33)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 mb-4">
+              <div class="font-bold text-slate-700">Live Formula Breakdown</div>
+              <div id="calc3-step1" class="text-slate-600">3-Mo Avg: 156.30 &times; 2.88 = <strong>450.14</strong> (2001 Base)</div>
+              <div id="calc3-step2" class="text-slate-600">IDA: ((450.14 &minus; 277.33) / 277.33) &times; 100 = <strong>62.3%</strong></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <div class="text-[11px] text-amber-800 font-medium">Computed IDA %</div>
+              <div id="calc3-ida-pct" class="text-xl font-extrabold text-amber-900 mt-0.5">62.3%</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <div class="text-[11px] text-emerald-700 font-medium">Monthly IDA (₹)</div>
+              <div id="calc3-ida-amt" class="text-base font-extrabold text-emerald-800 mt-1">₹37,380</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="text-[11px] text-slate-500 font-medium">Basic + IDA (₹)</div>
+              <div id="calc3-total" class="text-base font-extrabold text-slate-900 mt-1">₹97,380</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official Formula Reference Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="text-base font-bold text-slate-900 mb-3">Indicative DA vs. IDA Formula Reference</h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-slate-600 uppercase tracking-wider">
+                <th class="py-2.5 px-3 font-bold">Parameter</th>
+                <th class="py-2.5 px-3 font-bold text-indigo-700">7th CPC DA (Central Govt)</th>
+                <th class="py-2.5 px-3 font-bold text-amber-700">3rd PRC IDA (CPSEs — 2017 Scale)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-800">Revision Frequency</td>
+                <td class="py-2 px-3">Semi-Annual (Jan 1 &amp; Jul 1)</td>
+                <td class="py-2 px-3">Quarterly (Jan 1, Apr 1, Jul 1 &amp; Oct 1)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-800">CPI-IW Averaging Window</td>
+                <td class="py-2 px-3">12-Month Moving Average (2016=100)</td>
+                <td class="py-2 px-3">3-Month Quarterly Average (e.g. Sep–Nov for Jan)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-800">2016 &rarr; 2001 Linking Factor</td>
+                <td class="py-2 px-3 font-bold">2.88</td>
+                <td class="py-2 px-3 font-bold">2.88</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-800">Base Link Point (2001=100)</td>
+                <td class="py-2 px-3 font-bold">261.42 (as on Jan 1, 2016)</td>
+                <td class="py-2 px-3 font-bold">277.33 (Sep–Nov 2016 avg, as on Jan 1, 2017)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-3 font-semibold text-slate-800">Rounding Rule</td>
+                <td class="py-2 px-3">Rounded down to nearest whole integer (e.g. 63.05% &rarr; 63%)</td>
+                <td class="py-2 px-3">Rounded to 1 decimal place (e.g. 62.31% &rarr; 62.3%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 5: LIVE NEWS & CIRCULARS ==================== -->
     <section id="view-news" class="hidden space-y-6">
       <!-- Live Milestone Countdown Strip -->
@@ -1009,9 +1208,9 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
             <i data-lucide="pin" class="w-4 h-4 text-emerald-600"></i>
-            Pinned Standing Official Circulars &amp; Resolutions
+            Pinned Key Orders &amp; Reference Links
           </h3>
-          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Verified Reference</span>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Key Reference Links</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2183289" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-indigo-50/60 hover:bg-indigo-50 border border-indigo-100 transition-colors block">
@@ -1043,9 +1242,9 @@
           <div>
             <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
               <i data-lucide="newspaper" class="w-5 h-5 text-indigo-600"></i>
-              Live News &amp; Official Circulars Feed
+              News &amp; Circular Updates Feed
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Verified circulars, government orders, and policy updates across Central, CPSE, and West Bengal pay revisions.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Publicly reported circulars, notifications, and media updates compiled from public portals and news sources. Always verify with respective official notifications.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <input id="news-search-input" type="text" placeholder="Search headlines or memo no..." class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -1063,7 +1262,7 @@
             <button type="button" data-news-pill="8th CPC" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">8th CPC</button>
             <button type="button" data-news-pill="4th PRC" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">4th PRC</button>
             <button type="button" data-news-pill="WB 7th PC" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">WB 7th PC</button>
-            <button type="button" data-news-pill="OFFICIAL" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">Official Orders Only</button>
+            <button type="button" data-news-pill="OFFICIAL" class="news-pill px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100">Orders &amp; Notices</button>
           </div>
           <select id="news-year-filter" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-semibold bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="ALL">All Years (2025–2026)</option>
@@ -1074,7 +1273,7 @@
 
         <div id="news-feed-list" class="space-y-3"></div>
         <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <div id="news-count-label" class="text-xs text-slate-500">Showing 10 of 31 verified updates</div>
+          <div id="news-count-label" class="text-xs text-slate-500">Showing 10 of 31 compiled updates</div>
           <button type="button" id="news-load-more" class="hidden px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold self-start sm:self-auto">Load More Updates</button>
         </div>
       </div>
@@ -1084,7 +1283,7 @@
 
   <footer class="bg-white border-t border-slate-200 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span>Sources: 8cpc.gov.in, PIB, Department of Public Enterprises (DPE), and West Bengal Finance Department.</span>
+      <span><strong>Disclaimer:</strong> Independent informational portal — not affiliated with or endorsed by the Government of India, any State Government, or any Pay Commission. Data is compiled from public portals, media reports, and third-party sources for general reference only; always verify rates and orders from official Gazette/departmental notifications.</span>
       <span id="footer-snapshot">Last Updated: Dec 5, 2026</span>
     </div>
   </footer>
@@ -1111,6 +1310,20 @@
           daLabels: ['Pre-Mar 24', 'Mar 2024', 'Apr 2024', 'Apr 2025', 'Oct 2026 (Current)'],
           daValues: [6, 10, 14, 18, 38],
           progressPct: 60
+        },
+        // Released All-India CPI-IW (2016=100) values; any month listed here automatically becomes read-only
+        cpiMonthly: {
+          '2025-12': 148.2,
+          '2026-01': 148.6,
+          '2026-02': 148.5,
+          '2026-03': 149.1,
+          '2026-04': 149.9,
+          '2026-05': 150.8,
+          '2026-06': 151.9,
+          '2026-07': 153.2,
+          '2026-08': 154.4,
+          '2026-09': 155.5,
+          '2026-10': 156.7
         },
         news: [
           { id: 'n01', date: '2026-12-02', track: '8th CPC', type: 'News', headline: 'Govt panel proposes biggest CPI-IW overhaul since 2016', summary: 'MoLE Index Review Committee proposed COICOP 2018 classification and adding online/OTT services to CPI-IW, impacting future DA and 8th CPC fitment.', source: 'Upstox News', url: 'https://upstox.com/news/personal-finance/latest-updates/8th-pay-commission-govt-panel-proposes-biggest-cpi-iw-overhaul-since-2016-what-it-means-for-da-and-salaries/article-204336/' },
@@ -1201,6 +1414,7 @@
         updateIdaCalc();
         updateWbCalc();
         renderNewsFeed();
+        if (typeof renderMonthlyCpiTable === 'function') renderMonthlyCpiTable();
       }
 
       function trackBadge(track) {
@@ -1211,9 +1425,9 @@
 
       function typeBadge(type) {
         if ((type || '').toLowerCase().includes('official')) {
-          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Official Order</span>';
+          return '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Order / Notice</span>';
         }
-        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">News</span>';
+        return '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">Media / News</span>';
       }
 
       function isRecentItem(dateStr) {
@@ -1334,7 +1548,7 @@
         } else {
           loadMoreBtn.classList.add('hidden');
         }
-        document.getElementById('news-count-label').textContent = `Showing ${visible.length} of ${filtered.length} verified updates (Archive since Jan 16, 2025)`;
+        document.getElementById('news-count-label').textContent = `Showing ${visible.length} of ${filtered.length} compiled updates (since Jan 16, 2025)`;
       }
 
       function parseCSVRows(text) {
@@ -1611,7 +1825,7 @@
 
       function switchTab(tab) {
         state.activeTab = tab;
-        ['overview', 'cpc8', 'prc4', 'wb7pc', 'news'].forEach(t => {
+        ['overview', 'cpc8', 'prc4', 'wb7pc', 'dacalc', 'news'].forEach(t => {
           document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         });
         document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1626,14 +1840,16 @@
         initChartsForTab(tab);
       }
 
-      function applyIncomingJson(parsed, sourceLabel) {
+      function applyIncomingJson(parsed) {
         if (parsed.snapshotDate) state.data.snapshotDate = parsed.snapshotDate;
         if (parsed.cpc8) state.data.cpc8 = Object.assign({}, state.data.cpc8, parsed.cpc8);
         if (parsed.prc4) state.data.prc4 = Object.assign({}, state.data.prc4, parsed.prc4);
         if (parsed.wb7pc) state.data.wb7pc = Object.assign({}, state.data.wb7pc, parsed.wb7pc);
         if (Array.isArray(parsed.news) && parsed.news.length) state.data.news = parsed.news;
+        if (parsed.cpiMonthly && typeof parsed.cpiMonthly === 'object') {
+          state.data.cpiMonthly = Object.assign({}, state.data.cpiMonthly, parsed.cpiMonthly);
+        }
         refreshBoundKPIs();
-        showBanner(`Latest updates loaded (${state.data.snapshotDate}).`, 'success');
       }
 
       if (PUBLISHED_NEWS_CSV_URL) {
@@ -1644,11 +1860,11 @@
       }
 
       if (window.location && window.location.protocol === 'https:') {
-        fetch(new URL('data.json', window.location.href).href)
+        fetch(new URL('data.json?t=' + Date.now(), window.location.href).href)
           .then(r => (r.ok ? r.json() : null))
           .then(json => {
             if (json && typeof json === 'object') {
-              applyIncomingJson(json, 'data.json');
+              applyIncomingJson(json);
             }
           })
           .catch(() => {});
@@ -1732,6 +1948,177 @@
         renderNewsFeed();
       });
       updateCountdowns();
+
+      function updateOfficialDaCalcs() {
+        // 7th CPC DA
+        const cpi12 = Math.max(0, Number(document.getElementById('calc7-cpi').value) || 0);
+        const b7 = Math.max(0, Number(document.getElementById('calc7-basic').value) || 0);
+        const idx2001_7 = cpi12 * 2.88;
+        const exactDa7 = Math.max(0, ((idx2001_7 - 261.42) / 261.42) * 100);
+        const payableDa7 = Math.floor(exactDa7);
+        const daAmt7 = Math.round(b7 * (payableDa7 / 100));
+
+        document.getElementById('calc7-step1').innerHTML = `2001-Base Index: ${cpi12.toFixed(2)} &times; 2.88 = <strong>${idx2001_7.toFixed(2)}</strong>`;
+        document.getElementById('calc7-step2').innerHTML = `Exact DA: ((${idx2001_7.toFixed(2)} &minus; 261.42) / 261.42) &times; 100 = <strong>${exactDa7.toFixed(2)}%</strong> &rarr; Floored to <strong>${payableDa7}%</strong>`;
+        document.getElementById('calc7-da-pct').textContent = payableDa7 + '%';
+        document.getElementById('calc7-da-amt').textContent = formatINR(daAmt7);
+        document.getElementById('calc7-total').textContent = formatINR(b7 + daAmt7);
+
+        // 3rd PRC / 2nd PRC IDA
+        const m1 = Math.max(0, Number(document.getElementById('calc3-m1').value) || 0);
+        const m2 = Math.max(0, Number(document.getElementById('calc3-m2').value) || 0);
+        const m3 = Math.max(0, Number(document.getElementById('calc3-m3').value) || 0);
+        const b3 = Math.max(0, Number(document.getElementById('calc3-basic').value) || 0);
+        const linkPt = Number(document.getElementById('calc3-scale').value) || 277.33;
+
+        const avg3 = (m1 + m2 + m3) / 3;
+        const idx2001_3 = avg3 * 2.88;
+        const exactIda3 = Math.max(0, ((idx2001_3 - linkPt) / linkPt) * 100);
+        const payableIda3 = Math.round(exactIda3 * 10) / 10;
+        const idaAmt3 = Math.round(b3 * (payableIda3 / 100));
+
+        document.getElementById('calc3-base-badge').textContent = 'Base: ' + linkPt.toFixed(2);
+        document.getElementById('calc3-step1').innerHTML = `3-Mo Avg: ${avg3.toFixed(2)} &times; 2.88 = <strong>${idx2001_3.toFixed(2)}</strong> (2001 Base)`;
+        document.getElementById('calc3-step2').innerHTML = `IDA: ((${idx2001_3.toFixed(2)} &minus; ${linkPt.toFixed(2)}) / ${linkPt.toFixed(2)}) &times; 100 = <strong>${exactIda3.toFixed(2)}%</strong> &rarr; <strong>${payableIda3.toFixed(1)}%</strong>`;
+        document.getElementById('calc3-ida-pct').textContent = payableIda3.toFixed(1) + '%';
+        document.getElementById('calc3-ida-amt').textContent = formatINR(idaAmt3);
+        document.getElementById('calc3-total').textContent = formatINR(b3 + idaAmt3);
+      }
+
+      ['calc7-cpi', 'calc7-basic', 'calc3-m1', 'calc3-m2', 'calc3-m3', 'calc3-basic', 'calc3-scale'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateOfficialDaCalcs);
+        document.getElementById(id).addEventListener('change', updateOfficialDaCalcs);
+      });
+      const cpiSchedule = [
+        { key: '2025-12', month: 'Dec 2025', ida17: 53.70, ida07: 237.50, cpc7: null, eff: '' },
+        { key: '2026-01', month: 'Jan 2026', ida17: 54.00, ida07: 238.20, cpc7: null, eff: '' },
+        { key: '2026-02', month: 'Feb 2026', ida17: 54.10, ida07: 238.40, cpc7: null, eff: '1st Apr 2026', highlight: 'amber' },
+        { key: '2026-03', month: 'Mar 2026', ida17: 54.50, ida07: 239.10, cpc7: null, eff: '' },
+        { key: '2026-04', month: 'Apr 2026', ida17: 54.90, ida07: 240.10, cpc7: null, eff: '' },
+        { key: '2026-05', month: 'May 2026', ida17: 55.70, ida07: 241.80, cpc7: null, eff: '1st Jul 2026', highlight: 'amber' },
+        { key: '2026-06', month: 'Jun 2026', ida17: 56.70, ida07: 243.90, cpc7: 63, eff: '1st Jul 2026 (7th CPC)', highlight: 'indigo' },
+        { key: '2026-07', month: 'Jul 2026', ida17: 57.80, ida07: 246.40, cpc7: null, eff: '' },
+        { key: '2026-08', month: 'Aug 2026', ida17: 59.10, ida07: 249.20, cpc7: null, eff: '1st Oct 2026', highlight: 'amber' },
+        { key: '2026-09', month: 'Sep 2026', ida17: 60.30, ida07: 251.90, cpc7: null, eff: '' },
+        { key: '2026-10', month: 'Oct 2026', ida17: 61.50, ida07: 254.60, cpc7: null, eff: '' },
+        { key: '2026-11', month: 'Nov 2026', defaultEst: 156.7, eff: '1st Jan 2027 (IDA)', highlight: 'amber' },
+        { key: '2026-12', month: 'Dec 2026', defaultEst: 156.7, eff: '1st Jan 2027 (7th CPC)', highlight: 'indigo' }
+      ];
+
+      function getCpiValueForKey(key) {
+        const released = (state.data.cpiMonthly || {})[key];
+        if (released !== undefined && released !== null && released !== '') return Number(released);
+        const inp = document.getElementById('cpi-input-' + key);
+        if (inp) {
+          const v = parseFloat(inp.value);
+          return isNaN(v) ? null : v;
+        }
+        return null;
+      }
+
+      function computeMonthlyTable() {
+        const sep = getCpiValueForKey('2026-09');
+        const oct = getCpiValueForKey('2026-10');
+        const nov = getCpiValueForKey('2026-11');
+        const dec = getCpiValueForKey('2026-12');
+
+        const nov17Cell = document.getElementById('cell-2026-11-17');
+        const nov07Cell = document.getElementById('cell-2026-11-07');
+        if (sep && oct && nov) {
+          const avg3 = (sep + oct + nov) / 3;
+          const idx2001 = avg3 * 2.88;
+          const ida17 = Math.round(((idx2001 - 277.33) / 277.33) * 1000) / 10;
+          const ida07 = Math.round(((idx2001 - 126.33) / 126.33) * 1000) / 10;
+          if (nov17Cell) nov17Cell.textContent = ida17.toFixed(2) + '%';
+          if (nov07Cell) nov07Cell.textContent = ida07.toFixed(2) + '%';
+          document.getElementById('calc3-m1').value = sep.toFixed(1);
+          document.getElementById('calc3-m2').value = oct.toFixed(1);
+          document.getElementById('calc3-m3').value = nov.toFixed(1);
+        } else {
+          if (nov17Cell) nov17Cell.textContent = '—';
+          if (nov07Cell) nov07Cell.textContent = '—';
+        }
+
+        const dec7Cell = document.getElementById('cell-2026-12-7cpc');
+        const months2026 = ['2026-01','2026-02','2026-03','2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12'];
+        const vals2026 = months2026.map(getCpiValueForKey);
+        if (vals2026.every(v => v !== null && v > 0)) {
+          const avg12 = vals2026.reduce((a, b) => a + b, 0) / 12;
+          const da7 = Math.floor((((avg12 * 2.88) - 261.42) / 261.42) * 100);
+          if (dec7Cell) dec7Cell.textContent = da7 + '%';
+          document.getElementById('calc7-cpi').value = avg12.toFixed(2);
+        } else {
+          if (dec7Cell) dec7Cell.textContent = '—';
+        }
+        updateOfficialDaCalcs();
+      }
+
+      function renderMonthlyCpiTable() {
+        const tbody = document.getElementById('cpi-monthly-tbody');
+        if (!tbody) return;
+        const releasedMap = state.data.cpiMonthly || {};
+
+        tbody.innerHTML = cpiSchedule.map(r => {
+          const isReleased = releasedMap[r.key] !== undefined && releasedMap[r.key] !== null && releasedMap[r.key] !== '';
+          const rowBg = r.highlight === 'amber'
+            ? 'bg-amber-50/70 font-semibold'
+            : r.highlight === 'indigo'
+              ? 'bg-indigo-50/60 font-semibold'
+              : 'hover:bg-slate-50';
+          const badge = r.eff
+            ? (r.highlight === 'indigo'
+                ? `<span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">${r.eff}</span>`
+                : `<span class="inline-block px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">${r.eff}</span>`)
+            : '';
+
+          const indexCell = isReleased
+            ? `<div class="inline-flex items-center gap-1.5">
+                 <input type="text" readonly value="${Number(releasedMap[r.key]).toFixed(1)}" aria-label="${r.month} official CPI-IW" class="w-20 text-center rounded-lg border border-slate-200 bg-slate-100/80 px-2 py-1 text-xs font-bold text-slate-700 cursor-not-allowed select-none" />
+                 <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Released</span>
+               </div>`
+            : `<div class="inline-flex items-center gap-1.5">
+                 <input id="cpi-input-${r.key}" type="number" step="0.1" min="100" max="220" value="${r.defaultEst || ''}" placeholder="Index" aria-label="${r.month} expected CPI-IW" class="w-20 text-center rounded-lg border-2 ${r.highlight === 'indigo' ? 'border-indigo-400 focus:ring-indigo-500' : 'border-amber-400 focus:ring-amber-500'} bg-white px-2 py-1 text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2" />
+                 <span class="text-[10px] font-semibold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200">Pending</span>
+               </div>`;
+
+          const ida17Cell = r.key === '2026-11'
+            ? `<td id="cell-2026-11-17" class="py-2.5 px-3 text-center font-extrabold text-amber-800">—</td>`
+            : `<td class="py-2.5 px-3 text-center ${r.highlight === 'amber' ? 'font-extrabold text-amber-800' : 'text-slate-700'}">${r.ida17 !== undefined ? r.ida17.toFixed(2) + '%' : '—'}</td>`;
+
+          const ida07Cell = r.key === '2026-11'
+            ? `<td id="cell-2026-11-07" class="py-2.5 px-3 text-center font-extrabold text-sky-800">—</td>`
+            : `<td class="py-2.5 px-3 text-center ${r.highlight === 'amber' ? 'font-extrabold text-sky-800' : 'text-slate-700'}">${r.ida07 !== undefined ? r.ida07.toFixed(2) + '%' : '—'}</td>`;
+
+          const cpc7Cell = r.key === '2026-12'
+            ? `<td id="cell-2026-12-7cpc" class="py-2.5 px-3 text-center font-extrabold text-indigo-800">—</td>`
+            : `<td class="py-2.5 px-3 text-center ${r.cpc7 ? 'font-extrabold text-indigo-800' : 'text-slate-400'}">${r.cpc7 ? r.cpc7 + '%' : '—'}</td>`;
+
+          return `
+            <tr class="${rowBg}">
+              <td class="py-2.5 px-3 font-bold text-slate-900">${r.month}</td>
+              <td class="py-2 px-3 text-center">${indexCell}</td>
+              ${ida17Cell}
+              ${ida07Cell}
+              ${cpc7Cell}
+              <td class="py-2.5 px-3 text-center">${badge}</td>
+            </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('input[id^="cpi-input-"]').forEach(inp => {
+          inp.addEventListener('input', computeMonthlyTable);
+        });
+        computeMonthlyTable();
+      }
+
+      document.getElementById('cpi-reset-est').addEventListener('click', () => {
+        const novInp = document.getElementById('cpi-input-2026-11');
+        const decInp = document.getElementById('cpi-input-2026-12');
+        if (novInp) novInp.value = '156.7';
+        if (decInp) decInp.value = '156.7';
+        computeMonthlyTable();
+      });
+
+      renderMonthlyCpiTable();
 
       // Init
       if (window.lucide) {
