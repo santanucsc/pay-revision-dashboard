@@ -1631,6 +1631,7 @@
         if (parsed.cpc8) state.data.cpc8 = Object.assign({}, state.data.cpc8, parsed.cpc8);
         if (parsed.prc4) state.data.prc4 = Object.assign({}, state.data.prc4, parsed.prc4);
         if (parsed.wb7pc) state.data.wb7pc = Object.assign({}, state.data.wb7pc, parsed.wb7pc);
+        if (Array.isArray(parsed.news) && parsed.news.length) state.data.news = parsed.news;
         refreshBoundKPIs();
         showBanner(`Latest updates loaded (${state.data.snapshotDate}).`, 'success');
       }
