@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+"""
+Trilingual (English, Hindi, Bengali) Auto-Updater for India Pay Revision Hub (data.json).
+Fetches live Google News RSS feeds across EN, HI, and BN for 8th CPC, 4th PRC (CPSEs),
+and West Bengal 7th Pay Commission, deduplicates, and updates snapshotDate in IST.
+"""
 import datetime
 import email.utils
 import hashlib
@@ -14,18 +19,22 @@ import xml.etree.ElementTree as ET
 DATA_FILE = "data.json"
 MAX_ITEMS = 600
 
-# Broad + focused queries (no parentheses, which Google News RSS often drops)
-BACKFILL_QUERIES = [
-    ("8th CPC", "8th Pay Commission India"),
-    ("8th CPC", "8th CPC fitment factor DA"),
-    ("8th CPC", "8th Central Pay Commission Justice Ranjana Desai"),
-    ("8th CPC", "Central government DA hike 2025 2026"),
-    ("4th PRC", "4th PRC CPSE PSU pay revision"),
-    ("4th PRC", "CPSE IDA rate revision DPE"),
-    ("4th PRC", "PSU salary revision 2027 DPE"),
-    ("WB 7th PC", "West Bengal 7th Pay Commission"),
-    ("WB 7th PC", "West Bengal DA hike ROPA 2019"),
-    ("WB 7th PC", "West Bengal DA Supreme Court arrears"),
+# (track, lang, hl, ceid, query)
+FEEDS = [
+    # English feeds
+    ("8th CPC", "en", "en-IN", "IN:en", "8th Pay Commission India"),
+    ("8th CPC", "en", "en-IN", "IN:en", "Central government DA hike 2025 2026"),
+    ("4th PRC", "en", "en-IN", "IN:en", "4th PRC CPSE PSU pay revision"),
+    ("4th PRC", "en", "en-IN", "IN:en", "CPSE IDA rate revision DPE"),
+    ("WB 7th PC", "en", "en-IN", "IN:en", "West Bengal 7th Pay Commission"),
+    ("WB 7th PC", "en", "en-IN", "IN:en", "West Bengal DA hike ROPA 2019"),
+    # Hindi feeds
+    ("8th CPC", "hi", "hi", "IN:hi", "8वां वेतन आयोग DA महंगाई भत्ता"),
+    ("4th PRC", "hi", "hi", "IN:hi", "PSU CPSE वेतन संशोधन IDA"),
+    ("WB 7th PC", "hi", "hi", "IN:hi", "पश्चिम बंगाल 7वां वेतन आयोग DA"),
+    # Bengali feeds
+    ("WB 7th PC", "bn", "bn", "IN:bn", "পশ্চিমবঙ্গ সপ্তম বেতন কমিশন DA"),
+    ("8th CPC", "bn", "bn", "IN:bn", "অষ্টম বেতন কমিশন কেন্দ্রীয় সরকার DA"),
 ]
 
 OFFICIAL_DOMAINS = (
@@ -44,11 +53,11 @@ def clean_text(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def fetch_rss(track: str, query: str):
+def fetch_rss(track: str, lang: str, hl: str, ceid: str, query: str):
     url = (
         "https://news.google.com/rss/search?q="
         + urllib.parse.quote(query)
-        + "&hl=en-IN&gl=IN&ceid=IN:en"
+        + f"&hl={hl}&gl=IN&ceid={ceid}"
     )
     req = urllib.request.Request(url, headers=HEADERS)
     items = []
@@ -57,7 +66,7 @@ def fetch_rss(track: str, query: str):
             xml_bytes = resp.read()
         root = ET.fromstring(xml_bytes)
         raw_items = root.findall(".//item")
-        print(f"  [{track}] '{query}' -> {len(raw_items)} raw RSS items")
+        print(f"  [{track} | {lang}] '{query}' -> {len(raw_items)} raw RSS items")
         for el in raw_items:
             raw_title = clean_text(el.findtext("title", ""))
             link = (el.findtext("link") or "").strip()
@@ -81,18 +90,24 @@ def fetch_rss(track: str, query: str):
 
             item_type = "Official Order" if any(d in link.lower() for d in OFFICIAL_DOMAINS) else "News"
             uid = "rss-" + hashlib.sha1((headline.lower() + date_str).encode("utf-8")).hexdigest()[:10]
+            summary_map = {
+                "hi": f"{source} द्वारा {date_str} को प्रकाशित। पूरा समाचार पढ़ने के लिए Read Source पर क्लिक करें।",
+                "bn": f"{source}-এ {date_str} তারিখে প্রকাশিত। সম্পূর্ণ খবর পড়তে Read Source-এ ক্লিক করুন।",
+                "en": f"Reported by {source} on {date_str}. Click Read Source for the full update.",
+            }
             items.append({
                 "id": uid,
                 "date": date_str,
                 "track": track,
+                "lang": lang,
                 "type": item_type,
                 "headline": headline,
-                "summary": f"Reported by {source} on {date_str}. Click Read Source for the full update.",
+                "summary": summary_map.get(lang, summary_map["en"]),
                 "source": source,
                 "url": link,
             })
     except Exception as exc:
-        print(f"  ERROR [{track}] '{query}': {exc}")
+        print(f"  ERROR [{track} | {lang}]: {exc}")
     return items
 
 
@@ -102,29 +117,29 @@ def main():
 
     existing = data.get("news", [])
     seen_keys = {
-        re.sub(r"[^a-z0-9]+", "", (item.get("headline") or "").lower())[:70]
+        re.sub(r"\W+", "", (item.get("headline") or "").lower())[:70]
         for item in existing
     }
 
     added = 0
-    for track, query in BACKFILL_QUERIES:
-        for item in fetch_rss(track, query):
-            key = re.sub(r"[^a-z0-9]+", "", item["headline"].lower())[:70]
+    for track, lang, hl, ceid, query in FEEDS:
+        for item in fetch_rss(track, lang, hl, ceid, query):
+            key = re.sub(r"\W+", "", item["headline"].lower())[:70]
             if key and key not in seen_keys:
                 seen_keys.add(key)
                 existing.append(item)
                 added += 1
-        time.sleep(0.5)
+        time.sleep(0.4)
 
     existing.sort(key=lambda x: x.get("date", ""), reverse=True)
     data["news"] = existing[:MAX_ITEMS]
 
     now_ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     data["snapshotDate"] = (
-    now_ist.strftime("%b %-d, %Y · %I:%M %p IST")
-    if os.name != "nt"
-    else now_ist.strftime("%b %d, %Y · %I:%M %p IST")
-)
+        now_ist.strftime("%b %-d, %Y · %I:%M %p IST")
+        if os.name != "nt"
+        else now_ist.strftime("%b %d, %Y · %I:%M %p IST")
+    )
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
