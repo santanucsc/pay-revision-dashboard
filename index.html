@@ -43,6 +43,10 @@
     input[type="range"] {
       accent-color: #4f46e5;
     }
+    .lang-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -57,16 +61,17 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">
-                India Pay Revision Hub
-              </h1>
+              <h1 data-i18n="siteTitle" class="text-lg sm:text-xl font-extrabold tracking-tight text-white leading-tight">India Pay Revision Hub</h1>
             </div>
-            <p class="text-xs text-slate-300/80 mt-0.5">
-              Independent Informational Tracker &bull; 8th CPC &bull; 4th PRC (CPSEs) &bull; West Bengal 7th Pay Commission
-            </p>
+            <p data-i18n="siteSub" class="text-xs text-slate-300/80 mt-0.5">Independent Informational Tracker &bull; 8th CPC &bull; 4th PRC (CPSEs) &bull; West Bengal 7th Pay Commission</p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <div class="inline-flex items-center rounded-full bg-white/10 border border-white/20 p-0.5 text-[11px] font-bold" role="group" aria-label="Language switcher">
+            <button type="button" data-lang="en" class="lang-btn active px-2.5 py-1 rounded-full text-slate-200 transition-colors">EN</button>
+            <button type="button" data-lang="hi" class="lang-btn px-2.5 py-1 rounded-full text-slate-200 hover:text-white transition-colors">हिन्दी</button>
+            <button type="button" data-lang="bn" class="lang-btn px-2.5 py-1 rounded-full text-slate-200 hover:text-white transition-colors">বাংলা</button>
+          </div>
           <span id="snapshot-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             As of Dec 5, 2026
@@ -77,29 +82,29 @@
 
       <!-- Navigation Tabs -->
       <nav class="mt-4 flex items-center gap-1.5 overflow-x-auto pb-1" aria-label="Dashboard sections">
-        <button type="button" data-tab="overview" class="tab-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-tab="overview" class="tab-btn active px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-          Overview
+          <span data-i18n="tabOverview">Overview</span>
         </button>
-        <button type="button" data-tab="cpc8" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-tab="cpc8" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="scale" class="w-4 h-4"></i>
-          8th CPC (Centre)
+          <span data-i18n="tabCpc8">8th CPC (Centre)</span>
         </button>
-        <button type="button" data-tab="prc4" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-tab="prc4" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="factory" class="w-4 h-4"></i>
-          4th PRC (CPSEs)
+          <span data-i18n="tabPrc4">4th PRC (CPSEs)</span>
         </button>
-        <button type="button" data-tab="wb7pc" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-tab="wb7pc" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="building-2" class="w-4 h-4"></i>
-          WB 7th Pay Comm.
+          <span data-i18n="tabWb7">WB 7th Pay Comm.</span>
         </button>
-        <button type="button" data-tab="dacalc" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-tab="dacalc" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="calculator" class="w-4 h-4"></i>
-          DA / IDA Calculator
+          <span data-i18n="tabDaCalc">DA / IDA Calculator</span>
         </button>
-        <button type="button" data-tab="news" class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
+        <button type="button" data-tab="news" class="tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 whitespace-nowrap flex items-center gap-1.5">
           <i data-lucide="newspaper" class="w-4 h-4"></i>
-          Live News &amp; Circulars
+          <span data-i18n="tabNews">Live News &amp; Circulars</span>
         </button>
       </nav>
     </div>
@@ -108,17 +113,17 @@
     <div class="bg-slate-950/70 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[11px] text-slate-300">
         <div class="flex items-center gap-2">
-          <span class="text-slate-400 uppercase tracking-wider font-semibold">Central DA/DR:</span>
+          <span data-i18n="stripCpc" class="text-slate-400 uppercase tracking-wider font-semibold">Central DA/DR:</span>
           <span id="strip-cpc-da" class="font-bold text-emerald-400">63%</span>
           <span class="text-slate-500">(w.e.f. Jul 2026)</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-slate-400 uppercase tracking-wider font-semibold">CPSE IDA (2017):</span>
+          <span data-i18n="stripPrc" class="text-slate-400 uppercase tracking-wider font-semibold">CPSE IDA (2017):</span>
           <span id="strip-prc-ida" class="font-bold text-amber-300">59.1% &rarr; ~62.3%</span>
           <span class="text-slate-500">(Jan '27 Est.)</span>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-slate-400 uppercase tracking-wider font-semibold">West Bengal DA:</span>
+          <span data-i18n="stripWb" class="text-slate-400 uppercase tracking-wider font-semibold">West Bengal DA:</span>
           <span id="strip-wb-da" class="font-bold text-purple-300">38%</span>
           <span class="text-slate-500">(w.e.f. Oct 2026)</span>
         </div>
@@ -150,16 +155,16 @@
         <div data-jump="cpc8" class="kpi-card cursor-pointer bg-white rounded-2xl border border-slate-200 border-t-4 border-t-indigo-600 p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Central Government</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Active Consultations</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600" data-i18n="lblCentralGovt">Central Government</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200" data-i18n="badgeConsult">Active Consultations</span>
             </div>
-            <h2 class="text-lg font-extrabold text-slate-900 mt-2">8th Central Pay Commission</h2>
+            <h2 data-i18n="cardCpcTitle" class="text-lg font-extrabold text-slate-900 mt-2">8th Central Pay Commission</h2>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Chaired by <strong>Justice Ranjana Prakash Desai</strong> (constituted Nov 3, 2025). Covering &gt;1.17 Cr staff &amp; pensioners; state consultations active across major hubs.
+              <span data-i18n="descCpc">Chaired by <strong>Justice Ranjana Prakash Desai</strong> (constituted Nov 3, 2025). Covering &gt;1.17 Cr staff &amp; pensioners; state consultations active across major hubs.</span>
             </p>
             <div class="mt-4">
               <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
-                <span>Statutory Progress</span>
+                <span data-i18n="lblProgress">Statutory Progress</span>
                 <span class="text-indigo-700">40% (2 of 5 Stages)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
@@ -169,10 +174,10 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <div>
-              <span class="text-slate-500">Report Target:</span>
+              <span data-i18n="lblReportTarget" class="text-slate-500">Report Target:</span>
               <span class="font-bold text-slate-900 ml-1">~May 2027</span>
             </div>
-            <span class="text-indigo-600 font-bold flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+            <span class="text-indigo-600 font-bold flex items-center gap-1"><span data-i18n="lblExplore">Explore</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </div>
         </div>
 
@@ -180,16 +185,16 @@
         <div data-jump="prc4" class="kpi-card cursor-pointer bg-white rounded-2xl border border-slate-200 border-t-4 border-t-amber-500 p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">CPSEs / PSUs</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Awaiting Notification</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600" data-i18n="lblCpse">CPSEs / PSUs</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200" data-i18n="badgeAwaiting">Awaiting Notification</span>
             </div>
-            <h2 class="text-lg font-extrabold text-slate-900 mt-2">4th Pay Revision Committee</h2>
+            <h2 data-i18n="cardPrcTitle" class="text-lg font-extrabold text-slate-900 mt-2">4th Pay Revision Committee</h2>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              The 10-year 3rd PRC cycle runs through Dec 31, 2026. As per public records, no 4th PRC notification has been issued yet; quarterly IDA revisions continue.
+              <span data-i18n="descPrc">The 10-year 3rd PRC cycle runs through Dec 31, 2026. As per public records, no 4th PRC notification has been issued yet; quarterly IDA revisions continue.</span>
             </p>
             <div class="mt-4">
               <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
-                <span>Statutory Progress</span>
+                <span data-i18n="lblProgress">Statutory Progress</span>
                 <span class="text-amber-700">0% (0 of 5 Stages)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
@@ -199,10 +204,10 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <div>
-              <span class="text-slate-500">Next Trigger:</span>
+              <span data-i18n="lblNextTrigger" class="text-slate-500">Next Trigger:</span>
               <span class="font-bold text-slate-900 ml-1">Jan '27 IDA (~62.3%)</span>
             </div>
-            <span class="text-amber-600 font-bold flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+            <span class="text-amber-600 font-bold flex items-center gap-1"><span data-i18n="lblExplore">Explore</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </div>
         </div>
 
@@ -210,16 +215,16 @@
         <div data-jump="wb7pc" class="kpi-card cursor-pointer bg-white rounded-2xl border border-slate-200 border-t-4 border-t-purple-600 p-5 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600">West Bengal Government</span>
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200">Report Drafting</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-600" data-i18n="lblWbGovt">West Bengal Government</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-50 text-purple-700 border border-purple-200" data-i18n="badgeDrafting">Report Drafting</span>
             </div>
-            <h2 class="text-lg font-extrabold text-slate-900 mt-2">WB 7th Pay Commission</h2>
+            <h2 data-i18n="cardWbTitle" class="text-lg font-extrabold text-slate-900 mt-2">WB 7th Pay Commission</h2>
             <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
-              Chaired by <strong>Naveen Prakash, IAS (Retd.)</strong> (Res. 2657-F / 2760-F). Portal submissions closed Nov 30, 2026; scope expanded to education boards.
+              <span data-i18n="descWb">Chaired by <strong>Naveen Prakash, IAS (Retd.)</strong> (Res. 2657-F / 2760-F). Portal submissions closed Nov 30, 2026; scope expanded to education boards.</span>
             </p>
             <div class="mt-4">
               <div class="flex justify-between text-[11px] font-semibold text-slate-600 mb-1">
-                <span>Statutory Progress</span>
+                <span data-i18n="lblProgress">Statutory Progress</span>
                 <span class="text-purple-700">60% (3 of 5 Stages)</span>
               </div>
               <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
@@ -229,10 +234,10 @@
           </div>
           <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
             <div>
-              <span class="text-slate-500">Report Target:</span>
+              <span data-i18n="lblReportTarget" class="text-slate-500">Report Target:</span>
               <span class="font-bold text-slate-900 ml-1">~Jan 2027</span>
             </div>
-            <span class="text-purple-600 font-bold flex items-center gap-1">Explore <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+            <span class="text-purple-600 font-bold flex items-center gap-1"><span data-i18n="lblExplore">Explore</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
           </div>
         </div>
       </div>
@@ -242,8 +247,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Statutory Process Readiness</h3>
-              <p class="text-xs text-slate-500">Milestones completed toward final Cabinet approval &amp; payout</p>
+              <h3 data-i18n="chartReadiness" class="text-base font-bold text-slate-900">Statutory Process Readiness</h3>
+              <p data-i18n="subReadiness" class="text-xs text-slate-500">Milestones completed toward final Cabinet approval &amp; payout</p>
             </div>
             <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">5-Stage Pipeline</span>
           </div>
@@ -255,8 +260,8 @@
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h3 class="text-base font-bold text-slate-900">Current Dearness Allowance Benchmark</h3>
-              <p class="text-xs text-slate-500">Active DA/IDA percentages as of December 2026</p>
+              <h3 data-i18n="chartDaBench" class="text-base font-bold text-slate-900">Current Dearness Allowance Benchmark</h3>
+              <p data-i18n="subDaBench" class="text-xs text-slate-500">Active DA/IDA percentages as of December 2026</p>
             </div>
             <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Reference Rates</span>
           </div>
@@ -270,8 +275,8 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
           <div>
-            <h3 class="text-base font-bold text-slate-900">Head-to-Head Pay Revision Comparison Matrix</h3>
-            <p class="text-xs text-slate-500">Key institutional parameters across Central Govt, CPSEs, and West Bengal Govt</p>
+            <h3 data-i18n="matrixTitle" class="text-base font-bold text-slate-900">Head-to-Head Pay Revision Comparison Matrix</h3>
+            <p data-i18n="subMatrix" class="text-xs text-slate-500">Key institutional parameters across Central Govt, CPSEs, and West Bengal Govt</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <a href="https://8cpc.gov.in/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-xs font-semibold text-indigo-700 border border-indigo-200">
@@ -349,12 +354,12 @@
           <div>
             <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="newspaper" class="w-4 h-4 text-indigo-600"></i>
-              Latest News &amp; Circular Updates
+              <span data-i18n="latestNewsTitle">Latest News &amp; Circular Updates</span>
             </h3>
-            <p class="text-xs text-slate-500">Recent notifications, orders, and pay commission developments</p>
+            <p data-i18n="latestNewsSub" class="text-xs text-slate-500">Recent notifications, orders, and pay commission developments</p>
           </div>
           <button type="button" data-jump="news" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
-            View All News <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            <span data-i18n="btnViewAllNews">View All News</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
           </button>
         </div>
         <div id="overview-news-preview" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
@@ -977,7 +982,7 @@
           <div>
             <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
               <i data-lucide="table-2" class="w-5 h-5 text-indigo-600"></i>
-              Expected DA (7th CPC) &amp; IDA (3rd PRC / 2nd PRC) from Jan 2027 — Monthly CPI-IW Sheet
+              <span data-i18n="daSheetTitle">Expected DA (7th CPC) &amp; IDA (3rd PRC / 2nd PRC) from Jan 2027 — Monthly CPI-IW Sheet</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Enter expected <strong>Nov 2026</strong> and <strong>Dec 2026</strong> All-India CPI-IW (2016=100) values below to calculate live Jan 2027 IDA &amp; 7th CPC DA.</p>
           </div>
@@ -1208,7 +1213,7 @@
         <div class="flex items-center justify-between gap-2 mb-3">
           <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
             <i data-lucide="pin" class="w-4 h-4 text-emerald-600"></i>
-            Pinned Key Orders &amp; Reference Links
+            <span data-i18n="pinnedTitle">Pinned Key Orders &amp; Reference Links</span>
           </h3>
           <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">Key Reference Links</span>
         </div>
@@ -1242,7 +1247,7 @@
           <div>
             <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
               <i data-lucide="newspaper" class="w-5 h-5 text-indigo-600"></i>
-              News &amp; Circular Updates Feed
+              <span data-i18n="newsFeedTitle">News &amp; Circular Updates Feed</span>
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Publicly reported circulars, notifications, and media updates compiled from public portals and news sources. Always verify with respective official notifications.</p>
           </div>
@@ -1283,7 +1288,7 @@
 
   <footer class="bg-white border-t border-slate-200 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <span><strong>Disclaimer:</strong> Independent informational portal — not affiliated with or endorsed by the Government of India, any State Government, or any Pay Commission. Data is compiled from public portals, media reports, and third-party sources for general reference only; always verify rates and orders from official Gazette/departmental notifications.</span>
+      <span data-i18n="disclaimer"><strong>Disclaimer:</strong> Independent informational portal — not affiliated with or endorsed by the Government of India, any State Government, or any Pay Commission. Data is compiled from public portals, media reports, and third-party sources for general reference only; always verify rates and orders from official Gazette/departmental notifications.</span>
       <span id="footer-snapshot">Last Updated: Dec 5, 2026</span>
     </div>
   </footer>
@@ -1371,6 +1376,7 @@
         newsYear: 'ALL',
         newsSortDesc: true,
         newsLimit: 10,
+        currentLang: 'en',
         data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
         charts: {}
       };
@@ -1502,7 +1508,14 @@
           return matchF && matchY && matchQ;
         });
 
-        filtered.sort((a, b) => state.newsSortDesc ? (b.date || '').localeCompare(a.date || '') : (a.date || '').localeCompare(b.date || ''));
+        filtered.sort((a, b) => {
+          if (state.currentLang !== 'en') {
+            const aMatch = (a.lang || 'en') === state.currentLang ? 0 : 1;
+            const bMatch = (b.lang || 'en') === state.currentLang ? 0 : 1;
+            if (aMatch !== bMatch) return aMatch - bMatch;
+          }
+          return state.newsSortDesc ? (b.date || '').localeCompare(a.date || '') : (a.date || '').localeCompare(b.date || '');
+        });
 
         const visible = filtered.slice(0, state.newsLimit);
         const listEl = document.getElementById('news-feed-list');
@@ -2128,8 +2141,164 @@
       updateIdaCalc();
       updateWbCalc();
       renderNewsFeed();
+      const I18N = {
+        en: {
+          siteTitle: 'India Pay Revision Hub',
+          siteSub: 'Independent Informational Tracker • 8th CPC • 4th PRC (CPSEs) • West Bengal 7th Pay Commission',
+          tabOverview: 'Overview',
+          tabCpc8: '8th CPC (Centre)',
+          tabPrc4: '4th PRC (CPSEs)',
+          tabWb7: 'WB 7th Pay Comm.',
+          tabDaCalc: 'DA / IDA Calculator',
+          tabNews: 'Live News & Circulars',
+          stripCpc: 'Central DA/DR:',
+          stripPrc: 'CPSE IDA (2017):',
+          stripWb: 'West Bengal DA:',
+          lblCentralGovt: 'Central Government',
+          lblCpse: 'CPSEs / PSUs',
+          lblWbGovt: 'West Bengal Government',
+          badgeConsult: 'Active Consultations',
+          badgeAwaiting: 'Awaiting Notification',
+          badgeDrafting: 'Report Drafting',
+          cardCpcTitle: '8th Central Pay Commission',
+          cardPrcTitle: '4th Pay Revision Committee',
+          cardWbTitle: 'WB 7th Pay Commission',
+          descCpc: 'Chaired by <strong>Justice Ranjana Prakash Desai</strong> (constituted Nov 3, 2025). Covering &gt;1.17 Cr staff &amp; pensioners; state consultations active across major hubs.',
+          descPrc: 'The 10-year 3rd PRC cycle runs through Dec 31, 2026. As per public records, no 4th PRC notification has been issued yet; quarterly IDA revisions continue.',
+          descWb: 'Chaired by <strong>Naveen Prakash, IAS (Retd.)</strong> (Res. 2657-F / 2760-F). Portal submissions closed Nov 30, 2026; scope expanded to education boards.',
+          lblProgress: 'Statutory Progress',
+          lblReportTarget: 'Report Target:',
+          lblNextTrigger: 'Next Trigger:',
+          lblExplore: 'Explore',
+          chartReadiness: 'Statutory Process Readiness',
+          subReadiness: 'Milestones completed toward final Cabinet approval & payout',
+          chartDaBench: 'Current Dearness Allowance Benchmark',
+          subDaBench: 'Active DA/IDA percentages as of December 2026',
+          matrixTitle: 'Head-to-Head Pay Revision Comparison Matrix',
+          subMatrix: 'Key institutional parameters across Central Govt, CPSEs, and West Bengal Govt',
+          latestNewsTitle: 'Latest News & Circular Updates',
+          latestNewsSub: 'Recent notifications, orders, and pay commission developments',
+          btnViewAllNews: 'View All News',
+          daSheetTitle: 'Expected DA (7th CPC) & IDA (3rd PRC / 2nd PRC) from Jan 2027 — Monthly CPI-IW Sheet',
+          newsFeedTitle: 'News & Circular Updates Feed',
+          pinnedTitle: 'Pinned Key Orders & Reference Links',
+          disclaimer: '<strong>Disclaimer:</strong> Independent informational portal — not affiliated with or endorsed by the Government of India, any State Government, or any Pay Commission. Data is compiled from public portals, media reports, and third-party sources for general reference only; always verify rates and orders from official Gazette/departmental notifications.'
+        },
+        hi: {
+          siteTitle: 'इंडिया पे रिवीजन हब',
+          siteSub: 'स्वतंत्र सूचनात्मक ट्रैकर • 8वां वेतन आयोग • 4th PRC (CPSEs) • पश्चिम बंगाल 7वां वेतन आयोग',
+          tabOverview: 'अवलोकन',
+          tabCpc8: '8वां CPC (केंद्र)',
+          tabPrc4: '4th PRC (CPSEs)',
+          tabWb7: 'WB 7वां वेतन आयोग',
+          tabDaCalc: 'DA / IDA कैलकुलेटर',
+          tabNews: 'ताज़ा समाचार',
+          stripCpc: 'केंद्रीय DA/DR:',
+          stripPrc: 'CPSE IDA (2017):',
+          stripWb: 'पश्चिम बंगाल DA:',
+          lblCentralGovt: 'केंद्र सरकार',
+          lblCpse: 'CPSEs / सार्वजनिक उपक्रम',
+          lblWbGovt: 'पश्चिम बंगाल सरकार',
+          badgeConsult: 'परामर्श जारी',
+          badgeAwaiting: 'अधिसूचना प्रतीक्षित',
+          badgeDrafting: 'रिपोर्ट तैयार हो रही है',
+          cardCpcTitle: '8वां केंद्रीय वेतन आयोग (8th CPC)',
+          cardPrcTitle: '4वीं वेतन पुनरीक्षण समिति (4th PRC)',
+          cardWbTitle: 'पश्चिम बंगाल 7वां वेतन आयोग',
+          descCpc: 'अध्यक्षता <strong>न्यायमूर्ति रंजना प्रकाश देसाई</strong> (गठन 3 नवंबर 2025)। 1.17 करोड़ से अधिक कर्मचारी व पेंशनभोगी शामिल; प्रमुख शहरों में परामर्श जारी।',
+          descPrc: '10-वर्षीय 3rd PRC चक्र 31 दिसंबर 2026 तक है। सार्वजनिक रिकॉर्ड के अनुसार अभी 4th PRC की अधिसूचना जारी नहीं हुई है; त्रैमासिक IDA संशोधन जारी रहेगा।',
+          descWb: 'अध्यक्षता <strong>नवीन प्रकाश, IAS (सेवानिवृत्त)</strong> (संकल्प 2657-F / 2760-F)। पोर्टल पर सुझाव 30 नवंबर 2026 को बंद; शिक्षा बोर्डों को भी शामिल किया गया।',
+          lblProgress: 'प्रक्रिया की प्रगति',
+          lblReportTarget: 'रिपोर्ट लक्ष्य:',
+          lblNextTrigger: 'अगला अपडेट:',
+          lblExplore: 'विवरण देखें',
+          chartReadiness: 'वैधानिक प्रक्रिया की स्थिति',
+          subReadiness: 'कैबिनेट स्वीकृति और लागू होने तक पूर्ण चरण',
+          chartDaBench: 'वर्तमान महंगाई भत्ता (DA / IDA) तुलना',
+          subDaBench: 'दिसंबर 2026 तक लागू DA/IDA प्रतिशत',
+          matrixTitle: 'वेतन पुनरीक्षण तुलनात्मक तालिका',
+          subMatrix: 'केंद्र सरकार, CPSEs और पश्चिम बंगाल सरकार के प्रमुख मानदंड',
+          latestNewsTitle: 'ताज़ा समाचार और परिपत्र अपडेट',
+          latestNewsSub: 'हालिया अधिसूचनाएं, आदेश और वेतन आयोग समाचार',
+          btnViewAllNews: 'सभी समाचार देखें',
+          daSheetTitle: 'जनवरी 2027 से संभावित DA (7th CPC) और IDA (3rd PRC) — मासिक CPI-IW तालिका',
+          newsFeedTitle: 'ताज़ा समाचार और परिपत्र फ़ीड',
+          pinnedTitle: 'प्रमुख आदेश एवं संदर्भ लिंक',
+          disclaimer: '<strong>अस्वीकरण:</strong> यह एक स्वतंत्र सूचनात्मक पोर्टल है और भारत सरकार, किसी राज्य सरकार या किसी वेतन आयोग से संबद्ध नहीं है। जानकारी सार्वजनिक पोर्टल और समाचार स्रोतों से संकलित है; कृपया सभी दरें और आदेश आधिकारिक राजपत्र/विभागीय परिपत्रों से सत्यापित करें।'
+        },
+        bn: {
+          siteTitle: 'ইন্ডিয়া পে রিভিশন হাব',
+          siteSub: 'স্বাধীন তথ্যমূলক ট্র্যাকার • ৮ম CPC • ৪র্থ PRC (CPSEs) • পশ্চিমবঙ্গ ৭ম বেতন কমিশন',
+          tabOverview: 'সারসংক্ষেপ',
+          tabCpc8: '৮ম CPC (কেন্দ্রীয়)',
+          tabPrc4: '৪র্থ PRC (CPSEs)',
+          tabWb7: 'WB ৭ম পে কমিশন',
+          tabDaCalc: 'DA / IDA ক্যালকুলেটর',
+          tabNews: 'সর্বশেষ খবর',
+          stripCpc: 'কেন্দ্রীয় DA/DR:',
+          stripPrc: 'CPSE IDA (২০১৭):',
+          stripWb: 'পশ্চিমবঙ্গ DA:',
+          lblCentralGovt: 'কেন্দ্রীয় সরকার',
+          lblCpse: 'CPSEs / রাষ্ট্রায়ত্ত সংস্থা',
+          lblWbGovt: 'পশ্চিমবঙ্গ সরকার',
+          badgeConsult: 'আলোচনা চলছে',
+          badgeAwaiting: 'বিজ্ঞপ্তি অপেক্ষমাণ',
+          badgeDrafting: 'রিপোর্ট প্রস্তুতি',
+          cardCpcTitle: '৮ম কেন্দ্রীয় বেতন কমিশন (8th CPC)',
+          cardPrcTitle: '৪র্থ বেতন পুনর্গঠন কমিটি (4th PRC)',
+          cardWbTitle: 'পশ্চিমবঙ্গ ৭ম বেতন কমিশন',
+          descCpc: 'চেয়ারপার্সন <strong>বিচারপতি রঞ্জনা প্রকাশ দেশাই</strong> (গঠিত ৩ নভেম্বর ২০২৫)। ১.১৭ কোটির বেশি কর্মচারী ও পেনশনভোগী অন্তর্ভুক্ত; বিভিন্ন শহরে আলোচনা চলছে।',
+          descPrc: '১০-বছরের ৩য় PRC চক্র ৩১ ডিসেম্বর ২০২৬ পর্যন্ত। সরকারি নথি অনুযায়ী এখনো ৪র্থ PRC-র বিজ্ঞপ্তি জারি হয়নি; ত্রৈমাসিক IDA সংশোধন অব্যাহত থাকবে।',
+          descWb: 'চেয়ারপার্সন <strong>নবীন প্রকাশ, IAS (অবসরপ্রাপ্ত)</strong> (২৬৫৭-F / ২৭৬০-F)। পোর্টালে মতামত ৩০ নভেম্বর ২০২৬ শেষ হয়েছে; শিক্ষা পর্ষদও অন্তর্ভুক্ত হয়েছে।',
+          lblProgress: 'প্রক্রিয়াগত অগ্রগতি',
+          lblReportTarget: 'রিপোর্ট লক্ষ্য:',
+          lblNextTrigger: 'পরবর্তী ধাপ:',
+          lblExplore: 'বিস্তারিত দেখুন',
+          chartReadiness: 'প্রক্রিয়াগত অগ্রগতি',
+          subReadiness: 'মন্ত্রিসভার অনুমোদন পর্যন্ত সম্পন্ন ধাপসমূহ',
+          chartDaBench: 'বর্তমান মহার্ঘ ভাতা (DA / IDA) তুলনা',
+          subDaBench: 'ডিসেম্বর ২০২৬ অনুযায়ী প্রচলিত DA/IDA হার',
+          matrixTitle: 'বেতন পুনর্গঠন তুলনামূলক তালিকা',
+          subMatrix: 'কেন্দ্রীয় সরকার, CPSEs এবং পশ্চিমবঙ্গ সরকারের মূল তথ্য',
+          latestNewsTitle: 'সর্বশেষ খবর ও বিজ্ঞপ্তি আপডেট',
+          latestNewsSub: 'সাম্প্রতিক বিজ্ঞপ্তি, নির্দেশিকা এবং বেতন কমিশন সংবাদ',
+          btnViewAllNews: 'সব খবর দেখুন',
+          daSheetTitle: 'জানুয়ারি ২০২৭ থেকে সম্ভাব্য DA (7th CPC) ও IDA (3rd PRC) — মাসিক CPI-IW তালিকা',
+          newsFeedTitle: 'সর্বশেষ খবর ও বিজ্ঞপ্তি ফিড',
+          pinnedTitle: 'গুরুত্বপূর্ণ নির্দেশিকা ও রেফারেন্স লিংক',
+          disclaimer: '<strong>দাবিত্যাগ:</strong> এটি একটি স্বাধীন তথ্যমূলক পোর্টাল এবং ভারত সরকার, কোনো রাজ্য সরকার বা কোনো বেতন কমিশনের সাথে যুক্ত নয়। তথ্যগুলি সরকারি পোর্টাল ও সংবাদ মাধ্যম থেকে সংকলিত; অনুগ্রহ করে সকল হার ও নির্দেশিকা সরকারি গেজেট বা বিভাগীয় বিজ্ঞপ্তি থেকে যাচাই করে নিন।'
+        }
+      };
+
+      function applyLanguage(lang) {
+        const dict = I18N[lang] || I18N.en;
+        state.currentLang = lang;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (dict[key]) {
+            if (['disclaimer', 'descCpc', 'descPrc', 'descWb'].includes(key)) el.innerHTML = dict[key];
+            else el.textContent = dict[key];
+          }
+        });
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        try { localStorage.setItem('iprh_lang', lang); } catch (e) {}
+        renderNewsFeed();
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
+
+      let savedLang = 'en';
+      try { savedLang = localStorage.getItem('iprh_lang') || 'en'; } catch (e) {}
+      applyLanguage(savedLang);
+
       initChartsForTab('overview');
     })();
+
   </script>
 </body>
 </html>
