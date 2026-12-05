@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """
-Daily Auto-Updater for Public Sector Pay Revision Dashboard (data.json).
-Fetches live Google News RSS feeds for 8th CPC, 4th PRC (CPSEs), and West Bengal 7th Pay Commission,
-merges with existing verified official orders in data.json, deduplicates, and keeps up to 600 items.
+Auto-Updater & Historical Backfill for Public Sector Pay Revision Dashboard (data.json).
+- If data.json has < 150 news items, automatically backfills month-by-month from Jan 16, 2025
+  (8th CPC announcement date) to today across 8th CPC, 4th PRC, and West Bengal 7th Pay Commission.
+- On subsequent daily runs, fetches only the latest RSS headlines in ~3 seconds.
 Uses only Python 3 standard library (zero pip installs required).
 """
 import datetime
@@ -12,12 +13,14 @@ import html
 import json
 import os
 import re
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
 DATA_FILE = "data.json"
 MAX_ITEMS = 600
+START_DATE = datetime.date(2025, 1, 16)
 
 FEEDS = [
     ("8th CPC", '"8th Pay Commission" OR "8th CPC" India'),
@@ -34,6 +37,15 @@ def clean_text(text: str) -> str:
     text = html.unescape(text or "")
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def month_windows(start_dt: datetime.date, end_dt: datetime.date):
+    """Yield (window_start_iso, window_end_iso) pairs in ~30-day chunks from start_dt to end_dt."""
+    cur = start_dt
+    while cur <= end_dt:
+        nxt = cur + datetime.timedelta(days=30)
+        yield cur.isoformat(), min(nxt, end_dt + datetime.timedelta(days=1)).isoformat()
+        cur = nxt
 
 
 def fetch_rss(track: str, query: str):
@@ -55,7 +67,6 @@ def fetch_rss(track: str, query: str):
             source_el = el.find("source")
             source = clean_text(source_el.text) if source_el is not None and source_el.text else "News"
 
-            # Google News titles often end with " - Source Name"
             if " - " in raw_title and source != "News":
                 headline = raw_title.rsplit(" - ", 1)[0].strip()
             else:
@@ -67,7 +78,6 @@ def fetch_rss(track: str, query: str):
             except Exception:
                 date_str = datetime.date.today().isoformat()
 
-            # Keep only entries from Jan 16, 2025 (8th CPC announcement date) onward
             if date_str < "2025-01-16" or not headline or not link:
                 continue
 
@@ -100,13 +110,29 @@ def main():
     }
 
     added = 0
-    for track, query in FEEDS:
-        for item in fetch_rss(track, query):
-            key = re.sub(r"[^a-z0-9]+", "", item["headline"].lower())[:70]
-            if key and key not in seen_keys:
-                seen_keys.add(key)
-                existing.append(item)
-                added += 1
+    today = datetime.date.today()
+
+    if len(existing) < 150:
+        print("Running one-time historical backfill from 2025-01-16 to today...")
+        for win_start, win_end in month_windows(START_DATE, today):
+            for track, base_query in FEEDS:
+                dated_query = f"({base_query}) after:{win_start} before:{win_end}"
+                for item in fetch_rss(track, dated_query):
+                    key = re.sub(r"[^a-z0-9]+", "", item["headline"].lower())[:70]
+                    if key and key not in seen_keys:
+                        seen_keys.add(key)
+                        existing.append(item)
+                        added += 1
+                time.sleep(0.35)
+    else:
+        print("Running daily incremental update...")
+        for track, query in FEEDS:
+            for item in fetch_rss(track, query):
+                key = re.sub(r"[^a-z0-9]+", "", item["headline"].lower())[:70]
+                if key and key not in seen_keys:
+                    seen_keys.add(key)
+                    existing.append(item)
+                    added += 1
 
     existing.sort(key=lambda x: x.get("date", ""), reverse=True)
     data["news"] = existing[:MAX_ITEMS]
